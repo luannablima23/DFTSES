@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Atividades</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f2f5fb;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 18px;
+        }
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 18px 42px rgba(33, 53, 85, 0.12);
+            padding: 22px 28px 28px;
+            position: relative;
+        }
+        .back-link {
+            position: absolute;
+            left: 18px;
+            top: 20px;
+            text-decoration: none;
+            color: #2d60d5;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .logo {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            gap: 4px;
+        }
+        .logo img {
+            width: 48px;
+            height: auto;
+            display: block;
+            max-width: 100%;
+        }
+        .logo-text {
+            font-size: 10px;
+            color: #44516a;
+            font-weight: 600;
+        }
+        h2 {
+            font-size: 20px;
+            color: #172033;
+            margin: 0 0 24px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 0 0 7px;
+            color: #243049;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 8px;
+            border: 1px solid #d6deeb;
+            background: #fbfcfe;
+            font: inherit;
+            font-size: 13px;
+            color: #243049;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2d60d5;
+            box-shadow: 0 0 0 3px rgba(45, 96, 213, 0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 74px;
+        }
+        input {
+            margin-bottom: 0;
+        }
+        .form-field { margin-bottom: 16px; }
+        .activities-box {
+            border: 1px solid #e0e6f0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fbfcfe;
+        }
+        .activities-empty {
+            min-height: 86px;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            gap: 7px;
+            padding: 14px;
+            color: #34415a;
+            font-size: 12px;
+        }
+        .activities-empty img {
+            width: 86px;
+            height: 72px;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+        .activities-list { display: grid; gap: 8px; padding: 10px; }
+        .activity-row { display: flex; gap: 8px; align-items: center; }
+        .activity-row input { flex: 1; }
+        .activity-number {
+            width: 22px;
+            color: #9aabc4;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .remove-activity {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border: 1px solid #e0a4a4;
+            border-radius: 7px;
+            background: #fff7f7;
+            color: #b34848;
+            cursor: pointer;
+        }
+        .add-activity {
+            width: 100%;
+            padding: 10px;
+            border: 0;
+            border-top: 1px solid #e0e6f0;
+            background: white;
+            color: #2d60d5;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .add-activity:hover { background: #f4f7fd; }
+        .primary-button {
+            width: 100%;
+            padding: 14px;
+            background: #7dc14d;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .primary-button:hover:not(:disabled) {
+            background: #69b03c;
+        }
+        .primary-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <a href="/setor" class="back-link">← Voltar</a>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="DIMENSIONA SES">
+            <div class="logo-text">DIMENSIONA SES</div>
+        </div>
+        <h2>2. Atividades Adicionadas</h2>
+
+        <form method="POST" id="atividadeForm">
+            <div class="form-field">
+                <label for="produto">Produto</label>
+                <input type="text" name="produto" id="produto" placeholder="Ex: Coleta de Materiais" value="{{ produto }}" required>
+            </div>
+
+            <div class="form-field">
+                <label for="comentarios">Comentários (opcional)</label>
+                <textarea name="comentarios" id="comentarios" placeholder="Observações gerais sobre o produto...">{{ comentarios }}</textarea>
+            </div>
+
+            <div class="form-field">
+                <label>Atividades</label>
+                <div class="activities-box">
+                    <div class="activities-empty" id="emptyState">
+                        <img src="{{ url_for('static', filename='activities-empty.svg') }}" alt="Lista de atividades">
+                        <strong>Nenhuma atividade adicionada ainda.</strong>
+                        <span>Clique no botão abaixo para adicionar.</span>
+                    </div>
+                    <div class="activities-list" id="activitiesList" hidden></div>
+                    <button type="button" class="add-activity" id="addActivity">＋&nbsp; Adicionar atividade</button>
+                </div>
+                <input type="hidden" name="atividades" id="atividades" required>
+            </div>
+
+            <button class="primary-button" type="submit" id="proximoBtn" disabled>Próximo</button>
+        </form>
+
+        <script>
+            const form = document.getElementById('atividadeForm');
+            const produtoInput = document.getElementById('produto');
+            const atividadesInput = document.getElementById('atividades');
+            const activitiesList = document.getElementById('activitiesList');
+            const emptyState = document.getElementById('emptyState');
+            const addActivityButton = document.getElementById('addActivity');
+            const proximoBtn = document.getElementById('proximoBtn');
+            const atividadesSalvas = {{ atividades_salvas|tojson }};
+
+            function activityInputs() {
+                return Array.from(activitiesList.querySelectorAll('input'));
+            }
+
+            function syncActivities() {
+                const values = activityInputs().map(function (input) {
+                    return input.value.trim();
+                }).filter(Boolean);
+                atividadesInput.value = values.join('\n');
+                proximoBtn.disabled = !(produtoInput.value.trim() && values.length);
+                emptyState.hidden = values.length > 0;
+                activitiesList.hidden = values.length === 0;
+                activitiesList.querySelectorAll('.activity-number').forEach(function (numberNode, index) {
+                    numberNode.textContent = index + 1;
+                });
+            }
+
+            function addActivity(valor, focar) {
+                activitiesList.hidden = false;
+                emptyState.hidden = true;
+                const row = document.createElement('div');
+                row.className = 'activity-row';
+                row.innerHTML = '<span class="activity-number">1</span><input type="text" placeholder="Descreva a atividade" aria-label="Atividade"><button type="button" class="remove-activity" aria-label="Remover atividade">×</button>';
+                activitiesList.appendChild(row);
+                const input = row.querySelector('input');
+                input.value = valor || '';
+                input.addEventListener('input', syncActivities);
+                row.querySelector('button').addEventListener('click', function () {
+                    row.remove();
+                    syncActivities();
+                });
+                if (focar !== false) {
+                    input.focus();
+                }
+                syncActivities();
+            }
+
+            function validateForm() {
+                const produto = produtoInput.value.trim();
+                const atividades = atividadesInput.value.trim();
+                proximoBtn.disabled = !(produto && atividades);
+            }
+
+            produtoInput.addEventListener('input', validateForm);
+            addActivityButton.addEventListener('click', function () {
+                addActivity('', true);
+            });
+
+            atividadesSalvas.forEach(function (atividade) {
+                addActivity(atividade, false);
+            });
+
+            form.addEventListener('submit', function(e) {
+                syncActivities();
+                if (proximoBtn.disabled) {
+                    e.preventDefault();
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>
+

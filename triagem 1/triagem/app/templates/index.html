@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Atendimento Inteligente</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+        #chat {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input {
+            width: 70%;
+            padding: 10px;
+        }
+        button {
+            padding: 10px;
+        }
+        .msg {
+            margin: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<div id="chat">
+    <h2>Atendimento</h2>
+    <div id="mensagens"></div>
+    <input type="text" id="input" placeholder="Digite sua necessidade">
+    <button onclick="enviar()">Enviar</button>
+</div>
+<script>
+function enviar() {
+    let texto = document.getElementById("input").value;
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({mensagem: texto})
+    })
+    .then(res => res.json())
+    .then(data => {
+        let div = document.getElementById("mensagens");
+        div.innerHTML += `<div class="msg"><b>Você:</b> ${texto}</div>`;
+        div.innerHTML += `<div class="msg"><b>Sistema:</b> ${data.resposta}</div>`;
+        document.getElementById("input").value = "";
+    });
+}
+</script>
+</body>
+</html>

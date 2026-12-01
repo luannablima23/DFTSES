@@ -1,0 +1,8 @@
+flask
+openai
+ldap3
+psycopg2-binary
+openpyxl
+pandas
+xlrd
+gunicorn

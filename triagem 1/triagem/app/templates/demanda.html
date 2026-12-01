@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Demanda e Periodicidade</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; padding: 18px; display: flex; align-items: center; justify-content: center; background: #f2f5fb; font-family: "Segoe UI", Tahoma, sans-serif; color: #172033; }
+        .card { width: 100%; max-width: 520px; padding: 24px 28px 28px; position: relative; background: #fff; border-radius: 16px; box-shadow: 0 18px 42px rgba(33, 53, 85, .12); }
+        .back-link { position: absolute; top: 20px; left: 20px; color: #2d60d5; font-size: 13px; font-weight: 700; text-decoration: none; }
+        .logo { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 auto 18px; }
+        .logo img { width: 48px; height: auto; }
+        .logo-text { color: #44516a; font-size: 10px; font-weight: 600; }
+        h1 { margin: 0 0 18px; color: #172033; font-size: 22px; text-align: center; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 7px; color: #243049; font-size: 12px; font-weight: 700; }
+        input[type="text"], input[type="number"], select { width: 100%; padding: 12px; border: 1px solid #d6deeb; border-radius: 8px; background: #fbfcfe; color: #243049; font: inherit; font-size: 13px; }
+        input[type="text"]:focus, input[type="number"]:focus, select:focus { outline: none; border-color: #2d60d5; box-shadow: 0 0 0 3px rgba(45, 96, 213, .1); }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .calc-result { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 4px; padding: 10px 12px; border: 1px solid #d7e5ff; border-radius: 8px; background: #f4f8ff; color: #243049; font-size: 16px; font-weight: 700; }
+        .button-group { display: flex; gap: 12px; margin-top: 26px; }
+        .button { flex: 1; display: flex; align-items: center; justify-content: center; padding: 13px; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; }
+        .button-back { border: 1px solid #d6deeb; background: white; color: #2d60d5; }
+        .button-next { background: #43ad50; color: white; }
+        .button-next:hover { background: #32923e; }
+        .button-next:disabled { background: #ccc; cursor: not-allowed; }
+        .error-message { display: none; margin-top: 4px; color: #d32f2f; font-size: 12px; }
+        .selected-activity { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin: -6px 0 22px; padding: 14px 16px; border-radius: 10px; background: #eef5ff; color: #24436d; }
+        .selected-activity strong { display: block; margin-bottom: 4px; color: #24528e; font-size: 13px; }
+        .selected-activity span { font-size: 13px; line-height: 1.4; }
+        .activity-progress { flex: 1 1 100%; display: flex; align-items: center; gap: 7px; margin-top: 14px; overflow-x: auto; }
+        .activity-step { flex: 0 0 auto; max-width: 125px; overflow: hidden; padding: 7px 10px; border: 1px solid #dbe4f2; border-radius: 7px; background: white; color: #65738a; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+        .activity-step.active { border-color: #2d60d5; background: #eaf2ff; color: #24528e; font-weight: 700; }
+        .activity-arrow { color: #9aa9be; font-size: 16px; }
+        .result-icon { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #e5efff; color: #2d70df; font-size: 18px; }
+        .result-copy { display: grid; gap: 3px; }
+        .result-copy strong { color: #243e68; font-size: 12px; }
+        .result-copy span { font-size: 13px; }
+        .input-with-icon { position: relative; }
+        .input-with-icon input, .input-with-icon select { padding-left: 44px; }
+        .input-icon { position: absolute; top: 50%; left: 10px; z-index: 1; display: grid; width: 26px; height: 26px; place-items: center; transform: translateY(-50%); border-radius: 7px; background: #eef5ff; color: #2d70df; pointer-events: none; }
+        .frequency-icon svg { width: 20px; height: 20px; display: block; }
+        .volume-icon svg { width: 20px; height: 20px; display: block; }
+        .time-icon svg { width: 20px; height: 20px; display: block; }
+        .hours-icon svg { width: 22px; height: 22px; display: block; }
+        @media (max-width: 560px) { .card { padding: 22px 18px 24px; } .row { gap: 8px; } }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <a href="/atividades" class="back-link">←</a>
+        
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+            <div class="logo-text">DIMENSIONA<br>SES</div>
+        </div>
+
+        <h1>Demanda e Periodicidade</h1>
+
+        {% if atividade_selecionada %}
+        <div class="selected-activity" role="status">
+            <div class="result-icon">ⓘ</div>
+            <div class="result-copy">
+                {% if atividade_numero and total_atividades > 1 %}
+                <strong>Atividade {{ atividade_numero }} de {{ total_atividades }}</strong>
+                {% else %}
+                <strong>Atividade selecionada</strong>
+                {% endif %}
+                <span>{{ atividade_selecionada }}</span>
+            </div>
+            {% if total_atividades > 1 %}
+            <div class="activity-progress">
+                {% for atividade in session.get('atividades_disponiveis', []) %}
+                    <span class="activity-step {% if loop.index == atividade_numero %}active{% endif %}">{{ atividade }}</span>
+                    {% if not loop.last %}<span class="activity-arrow">›</span>{% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <form id="demandaForm" method="POST" action="/demanda" onsubmit="return validarFormulario()">
+            <div class="form-group">
+                <label for="tempo">Tempo Unitário Padrão (hh:mm)</label>
+                <div class="input-with-icon">
+                    <span class="input-icon time-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><rect x="260" y="30" width="88" height="28" rx="14" fill="#ff7180"/><rect x="284" y="78" width="48" height="28" fill="#d9f5fa"/><circle cx="308" cy="300" r="174" fill="#fff" stroke="#58d4e8" stroke-width="28"/><circle cx="308" cy="300" r="143" fill="none" stroke="#000" stroke-width="12"/><path d="M308 300 267 259M308 300l72-72" fill="none" stroke="#000" stroke-width="20" stroke-linecap="round"/><circle cx="308" cy="300" r="30" fill="#ff7180" stroke="#000" stroke-width="14"/><path d="M308 190v-10M308 420v-10M198 300h-10M428 300h-10" stroke="#000" stroke-width="20" stroke-linecap="round"/></svg></span>
+                    <input type="text" id="tempo" name="tempo" placeholder="Ex: 04:00" maxlength="5">
+                </div>
+                <div class="error-message" id="tempoError">Formato inválido. Use HH:mm</div>
+            </div>
+
+            <div class="form-group">
+                <label for="volume">Demanda Volume</label>
+                <div class="input-with-icon">
+                    <span class="input-icon volume-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M80 420h350" fill="none" stroke="#252a5a" stroke-width="24" stroke-linecap="round"/><rect x="105" y="300" width="48" height="120" rx="10" fill="#ffab2e" stroke="#252a5a" stroke-width="18"/><rect x="190" y="235" width="48" height="185" rx="10" fill="#cfe0f0" stroke="#252a5a" stroke-width="18"/><rect x="275" y="265" width="48" height="155" rx="10" fill="#ffab2e" stroke="#252a5a" stroke-width="18"/><rect x="360" y="175" width="48" height="245" rx="10" fill="#cfe0f0" stroke="#252a5a" stroke-width="18"/><circle cx="180" cy="170" r="92" fill="#fff" stroke="#252a5a" stroke-width="20"/><path d="m130 185 48-45 35 34 55-58" fill="none" stroke="#252a5a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="m105 245-45 55" fill="none" stroke="#252a5a" stroke-width="24" stroke-linecap="round"/><path d="M95 225 43 277" fill="none" stroke="#2874c6" stroke-width="38" stroke-linecap="round"/></svg></span>
+                    <input type="number" id="volume" name="volume" placeholder="Ex: 10" min="1">
+                </div>
+                <div class="error-message" id="volumeError">Campo obrigatório</div>
+            </div>
+
+            <div class="form-group">
+                <label for="frequencia">Frequência</label>
+                <div class="input-with-icon">
+                    <span class="input-icon frequency-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><rect x="24" y="120" width="416" height="352" rx="25" fill="#e6e6e6"/><rect x="24" y="72" width="416" height="104" rx="25" fill="#ff4b5c"/><path d="M72 48v48M152 48v48M232 48v48M312 48v48M392 48v48" stroke="#ffd166" stroke-width="24" stroke-linecap="round"/><path d="M72 220h48v48H72zM152 220h48v48h-48zM232 220h48v48h-48zM312 220h48v48h-48zM72 300h48v48H72zM152 300h48v48h-48zM232 300h48v48h-48zM312 300h48v48h-48zM72 380h48v48H72zM152 380h48v48h-48zM232 380h48v48h-48z" fill="none" stroke="#000" stroke-width="16" stroke-linejoin="round"/><circle cx="382" cy="382" r="100" fill="#a8df00" stroke="#000" stroke-width="16"/><path d="m328 382 36 36 72-76" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="m328 382 36 36 72-76" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <select id="frequencia" name="frequencia">
+                    <option value="">Selecione uma opção</option>
+                    <option value="diária">Diário</option>
+                    <option value="semanal">Semanal</option>
+                    <option value="quinzenal">Quinzenal</option>
+                    <option value="mensal">Mensal</option>
+                    <option value="bimestral">Bimestral</option>
+                    <option value="trimestral">Trimestral</option>
+                    <option value="quadrimestral">Quadrimestral</option>
+                    <option value="semestral">Semestral</option>
+                    <option value="anual">Anual</option>
+                    </select>
+                </div>
+                <div class="error-message" id="frequenciaError">Campo obrigatório</div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="cargaMes">Carga Horária Total/Mês</label>
+                        <div class="calc-result" id="cargaMes"><span class="result-icon hours-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M338 38h78" stroke="#315c7c" stroke-width="34" stroke-linecap="round"/><path d="M365 72 347 124M402 72l18 52" stroke="#dceef9" stroke-width="28"/><circle cx="300" cy="300" r="174" fill="#edf5fc" stroke="#315c7c" stroke-width="28"/><path d="M300 300 235 238M300 300l92 32" stroke="#315c7c" stroke-width="18" stroke-linecap="round"/><circle cx="300" cy="300" r="28" fill="#ffd85c"/><path d="M300 126a174 174 0 0 1 151 262" fill="none" stroke="#ef3f5b" stroke-width="42"/><path d="M300 126a174 174 0 0 1 151 262" fill="none" stroke="#ffbf4a" stroke-width="12"/><path d="M300 165v-10M300 445v-10M165 300h-10M435 300h-10M204 204l-8-8M396 396l-8-8M204 396l-8 8M396 204l-8 8" stroke="#315c7c" stroke-width="15" stroke-linecap="round"/></svg></span><span class="result-value">--:--</span></div>
+                </div>
+                <div class="form-group">
+                    <label for="cargaAno">Carga Horária Total/Ano</label>
+                        <div class="calc-result" id="cargaAno"><span class="result-icon hours-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M338 38h78" stroke="#315c7c" stroke-width="34" stroke-linecap="round"/><path d="M365 72 347 124M402 72l18 52" stroke="#dceef9" stroke-width="28"/><circle cx="300" cy="300" r="174" fill="#edf5fc" stroke="#315c7c" stroke-width="28"/><path d="M300 300 235 238M300 300l92 32" stroke="#315c7c" stroke-width="18" stroke-linecap="round"/><circle cx="300" cy="300" r="28" fill="#ffd85c"/><path d="M300 126a174 174 0 0 1 151 262" fill="none" stroke="#ef3f5b" stroke-width="42"/><path d="M300 126a174 174 0 0 1 151 262" fill="none" stroke="#ffbf4a" stroke-width="12"/><path d="M300 165v-10M300 445v-10M165 300h-10M435 300h-10M204 204l-8-8M396 396l-8-8M204 396l-8 8M396 204l-8 8" stroke="#315c7c" stroke-width="15" stroke-linecap="round"/></svg></span><span class="result-value">--:--</span></div>
+                </div>
+            </div>
+
+            <input type="hidden" id="cargaMesValue" name="cargaMes" value="">
+            <input type="hidden" id="cargaAnoValue" name="cargaAno" value="">
+
+            <div class="button-group">
+                <a href="/atividades" class="button button-back">Voltar</a>
+                <button type="submit" class="button button-next">Próximo</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const tempoInput = document.getElementById('tempo');
+        const volumeInput = document.getElementById('volume');
+        const frequenciaSelect = document.getElementById('frequencia');
+        const cargaMesDiv = document.querySelector('#cargaMes .result-value');
+        const cargaAnoDiv = document.querySelector('#cargaAno .result-value');
+
+        function normalizarFrequencia(valor) {
+            return String(valor || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        // Máscara para tempo (hh:mm)
+        tempoInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + ':' + value.substring(2, 4);
+            }
+            e.target.value = value;
+            calcularCargas();
+        });
+
+        volumeInput.addEventListener('input', calcularCargas);
+        frequenciaSelect.addEventListener('change', calcularCargas);
+
+        function validarTempo(tempo) {
+            const regex = /^\d{1,2}:\d{2}$/;
+            return regex.test(tempo);
+        }
+
+        function calcularCargas() {
+            const tempo = tempoInput.value.trim();
+            const volumeTxt = volumeInput.value.trim();
+            const freq = normalizarFrequencia(frequenciaSelect.value);
+
+            // Limpar erros
+            document.getElementById('tempoError').style.display = 'none';
+            document.getElementById('volumeError').style.display = 'none';
+            document.getElementById('frequenciaError').style.display = 'none';
+
+            // Validações
+            if (tempo && !validarTempo(tempo)) {
+                document.getElementById('tempoError').style.display = 'block';
+                cargaMesDiv.textContent = '--:--';
+                cargaAnoDiv.textContent = '--:--';
+                return;
+            }
+
+            if (!volumeTxt || isNaN(volumeTxt)) {
+                cargaMesDiv.textContent = '--:--';
+                cargaAnoDiv.textContent = '--:--';
+                return;
+            }
+
+            if (!freq) {
+                cargaMesDiv.textContent = '--:--';
+                cargaAnoDiv.textContent = '--:--';
+                return;
+            }
+
+            // Extrair horas e minutos
+            const [horasStr, minutosStr] = tempo.split(':');
+            const horas = parseInt(horasStr);
+            const minutos = parseInt(minutosStr);
+            const volume = parseInt(volumeTxt);
+
+            // Fator de mês conforme frequência
+            const fatoresFreq = {
+                'diaria': 22,
+                'semanal': 4,
+                'quinzenal': 2,
+                'mensal': 1,
+                'bimestral': 0.5,
+                'trimestral': 1 / 3,
+                'quadrimestral': 0.25,
+                'semestral': 1 / 6,
+                'anual': 1 / 12
+            };
+
+            const fatorMes = fatoresFreq[freq] || 0;
+
+            // Cálculos
+            const minutosPorItem = (horas * 60) + minutos;
+            const totalMinMes = minutosPorItem * volume * fatorMes;
+            const totalMinAno = totalMinMes * 12;
+
+            // Converter de volta para HH:mm
+            const totalMinMesArredondado = Math.round(totalMinMes);
+            const cargaMesHoras = Math.floor(totalMinMesArredondado / 60);
+            const cargaMesMinutos = totalMinMesArredondado % 60;
+            const cargaMesFormatado = String(cargaMesHoras).padStart(2, '0') + ':' + String(cargaMesMinutos).padStart(2, '0');
+
+            const totalMinAnoArredondado = Math.round(totalMinAno);
+            const cargaAnoHoras = Math.floor(totalMinAnoArredondado / 60);
+            const cargaAnoMinutos = totalMinAnoArredondado % 60;
+            const cargaAnoFormatado = String(cargaAnoHoras).padStart(2, '0') + ':' + String(cargaAnoMinutos).padStart(2, '0');
+
+            cargaMesDiv.textContent = cargaMesFormatado;
+            cargaAnoDiv.textContent = cargaAnoFormatado;
+
+            document.getElementById('cargaMesValue').value = cargaMesFormatado;
+            document.getElementById('cargaAnoValue').value = cargaAnoFormatado;
+        }
+
+        function validarFormulario() {
+            const tempo = tempoInput.value.trim();
+            const volume = volumeInput.value.trim();
+            const frequencia = frequenciaSelect.value;
+
+            let valido = true;
+
+            if (!tempo || !validarTempo(tempo)) {
+                document.getElementById('tempoError').style.display = 'block';
+                valido = false;
+            }
+
+            if (!volume || isNaN(volume)) {
+                document.getElementById('volumeError').style.display = 'block';
+                valido = false;
+            }
+
+            if (!frequencia) {
+                document.getElementById('frequenciaError').style.display = 'block';
+                valido = false;
+            }
+
+            return valido;
+        }
+
+        window.addEventListener('load', function () {
+            if (tempoInput.value || volumeInput.value || frequenciaSelect.value) {
+                calcularCargas();
+            }
+        });
+    </script>
+</body>
+</html>

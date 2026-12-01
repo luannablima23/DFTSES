@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecionar Atividade</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; padding: 18px; display: flex; align-items: center; justify-content: center; background: #f2f5fb; font-family: "Segoe UI", Tahoma, sans-serif; color: #172033; }
+        .card { width: 100%; max-width: 560px; padding: 24px 28px 28px; background: #fff; border-radius: 16px; box-shadow: 0 18px 42px rgba(33, 53, 85, .12); }
+        .back { display: inline-block; margin-bottom: 18px; color: #2d60d5; text-decoration: none; font-size: 13px; font-weight: 700; }
+        .logo { display: grid; justify-items: center; gap: 4px; margin-bottom: 18px; color: #44516a; font-size: 10px; font-weight: 600; }
+        .logo img { width: 48px; }
+        h1 { margin: 0 0 8px; text-align: center; font-size: 21px; }
+        .product { margin: 0 0 22px; text-align: center; color: #61708a; font-size: 14px; }
+        .error { margin-bottom: 14px; padding: 10px; border: 1px solid #efb6b6; border-radius: 8px; background: #fff5f5; color: #a63838; font-size: 13px; }
+        .activity-list { display: grid; gap: 10px; }
+        .activity-option { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #dbe4f2; border-radius: 9px; cursor: pointer; }
+        .activity-option:hover { border-color: #2d60d5; background: #f7f9ff; }
+        .activity-option input { accent-color: #2d60d5; }
+        .number { min-width: 24px; color: #2d60d5; font-weight: 700; }
+        .activity-text { font-size: 14px; line-height: 1.4; }
+        button { width: 100%; margin-top: 22px; padding: 13px; border: 0; border-radius: 9px; background: #2d60d5; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+        button:hover { background: #204eaf; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <a class="back" href="/atividades">← Voltar</a>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="DIMENSIONA SES">
+            <span>DIMENSIONA SES</span>
+        </div>
+        <h1>3. Selecione a Atividade</h1>
+        <p class="product"><strong>Produto:</strong> {{ produto }}</p>
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+        <form method="post">
+            <div class="activity-list">
+                {% for atividade in atividades %}
+                <label class="activity-option">
+                    <input type="radio" name="atividade_index" value="{{ loop.index0 }}" required>
+                    <span class="number">{{ loop.index }}</span>
+                    <span class="activity-text">{{ atividade }}</span>
+                </label>
+                {% endfor %}
+            </div>
+            <button type="submit">Continuar para demanda</button>
+        </form>
+    </main>
+</body>
+</html>

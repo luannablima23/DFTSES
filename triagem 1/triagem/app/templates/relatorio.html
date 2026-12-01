@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório - Resultados</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #f3f6fb;
+            padding: 30px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 80px;
+            height: auto;
+            max-width: 100%;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .header-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .export-btn {
+            background: #7dc14d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .export-btn:hover {
+            background: #69b03c;
+        }
+
+        .export-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .search-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .search-group input:focus {
+            outline: none;
+            border-color: #2d60d5;
+            box-shadow: 0 0 0 3px rgba(45, 96, 213, 0.1);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #2d60d5;
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th:last-child {
+            border-right: none;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        td {
+            padding: 14px 16px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        td:last-child {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h2 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .nav-links a {
+            background: white;
+            color: #2d60d5;
+            border: 1px solid #2d60d5;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #2d60d5;
+            color: white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-card h3 {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .stat-card .value {
+            font-size: 28px;
+            color: #2d60d5;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .export-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .search-group {
+                min-width: auto;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .table-wrapper {
+                overflow-x: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Links -->
+        <div class="nav-links">
+            <a href="/menu">← Voltar ao Menu</a>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+                </div>
+                <div>
+                    <h1>Relatório de Resultados</h1>
+                    <p class="header-subtitle">Todos os registros de atividades e dimensionamento</p>
+                </div>
+            </div>
+            <a href="/exportar-excel" class="export-btn" id="exportBtn">
+                📊 Exportar para Excel
+            </a>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total de Registros</h3>
+                <div class="value">{{ resultados|length }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Usuários Únicos</h3>
+                <div class="value" id="uniqueUsers">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Setores Registrados</h3>
+                <div class="value" id="uniqueSectors">0</div>
+            </div>
+        </div>
+
+        <!-- Search Controls -->
+        <div class="controls">
+            <div class="search-group">
+                <label for="searchInput">Buscar por:</label>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Setor, Executor, Produto ou Atividades..."
+                    onkeyup="filtrarTabela()"
+                >
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            {% if resultados %}
+                <div class="table-wrapper">
+                    <table id="tabelaResultados">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Setor</th>
+                                <th>Executor</th>
+                                <th>Produto</th>
+                                <th>Atividades</th>
+                                <th>Tempo</th>
+                                <th>Volume</th>
+                                <th>Frequência</th>
+                                <th>Carga/Mês</th>
+                                <th>Carga/Ano</th>
+                                <th>Usuário</th>
+                                <th>Data/Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaBody">
+                            {% for resultado in resultados %}
+                            <tr class="resultado-row">
+                                <td>{{ resultado.id }}</td>
+                                <td>{{ resultado.setor_nome or '—' }}</td>
+                                <td>{{ resultado.executor or '—' }}</td>
+                                <td>{{ resultado.produto or '—' }}</td>
+                                <td title="{{ resultado.atividades or '' }}">
+                                    {{ (resultado.atividades or '—')[:50] }}{% if resultado.atividades and resultado.atividades|length > 50 %}...{% endif %}
+                                </td>
+                                <td>{{ resultado.tempo or '—' }}</td>
+                                <td>{{ resultado.volume or '—' }}</td>
+                                <td>{{ resultado.frequencia or '—' }}</td>
+                                <td>{{ resultado.cargaMes or '—' }}</td>
+                                <td>{{ resultado.cargaAno or '—' }}</td>
+                                <td>{{ resultado.usuario_id or '—' }}</td>
+                                <td>{{ resultado.timestamp or '—' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <h2>Nenhum resultado registrado</h2>
+                    <p>Ainda não há dados para exibir. Os resultados aparecerão aqui após serem registrados.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Sistema de Dimensionamento - DIMENSIONA SES | {{ resultados|length }} registros encontrados</p>
+        </div>
+    </div>
+
+    <script>
+        function filtrarTabela() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('.resultado-row');
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(input)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // Atualizar estatísticas baseado em busca
+            updateStats();
+        }
+
+        function updateStats() {
+            const visibleRows = document.querySelectorAll('.resultado-row:not([style*="display: none"])');
+            
+            // Usuários únicos
+            const usuarios = new Set();
+            const setores = new Set();
+            
+            visibleRows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                usuarios.add(cells[10].textContent.trim());
+                setores.add(cells[1].textContent.trim());
+            });
+
+            document.getElementById('uniqueUsers').textContent = usuarios.size;
+            document.getElementById('uniqueSectors').textContent = setores.size;
+        }
+
+        // Adicionar listener ao botão de exportar
+        document.addEventListener('DOMContentLoaded', function() {
+            const exportBtn = document.getElementById('exportBtn');
+            if (exportBtn) {
+                exportBtn.addEventListener('click', function(e) {
+                    const textOriginal = this.innerHTML;
+                    this.innerHTML = '⏳ Exportando...';
+                    this.style.pointerEvents = 'none';
+                    this.style.opacity = '0.6';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = textOriginal;
+                        this.style.pointerEvents = 'auto';
+                        this.style.opacity = '1';
+                    }, 2000);
+                });
+            }
+            
+            updateStats();
+        });
+    </script>
+</body>
+</html>

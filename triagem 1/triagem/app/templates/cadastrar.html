@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #eff3ff 0%, #f7f7ff 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; color: #2a2d41; }
+        .card { width: 100%; max-width: 420px; background: rgba(255,255,255,0.96); border-radius: 28px; box-shadow: 0 24px 60px rgba(50, 50, 93, 0.12); border: 1px solid rgba(123, 92, 255, 0.14); padding: 36px 28px; }
+        .card h1 { font-size: 28px; color: #241b60; margin-bottom: 10px; }
+        .card p { color: #6b7095; font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
+        .form-group { display: grid; gap: 8px; margin-bottom: 16px; }
+        .form-group label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #4d5277; letter-spacing: 0.08em; }
+        .form-group input { width: 100%; border: 1px solid #e2e4f0; background: #f7f8fc; border-radius: 14px; padding: 14px 16px; font-size: 15px; color: #252b45; }
+        .form-group input:focus { outline: none; border-color: #7b5cff; background: #fff; box-shadow: 0 0 0 4px rgba(123,92,255,0.12); }
+        .button { width: 100%; border: none; border-radius: 14px; padding: 14px; font-weight: 700; font-size: 15px; color: #fff; background: linear-gradient(135deg, #7b5cff 0%, #6c4eff 100%); cursor: pointer; margin-top: 8px; }
+        .button:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(123,92,255,0.22); }
+        .error { color: #b42318; background: #fff3f2; border: 1px solid #f4c7c3; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 14px; }
+        .notice { color: #24528e; background: #eef5ff; border: 1px solid #c9dcfa; border-radius: 12px; padding: 14px; font-size: 15px; line-height: 1.5; margin: 18px 0; }
+        .footer { text-align: center; font-size: 14px; color: #6b7095; margin-top: 18px; }
+        .footer a { color: #7b5cff; text-decoration: none; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Cadastre-se</h1>
+        {% if mensagem %}
+        <div class="notice">Você precisa entrar com seu login do email sem @saude.mg.gov.br,<br>Exemplo: maria.jose</div>
+        {% else %}
+        <p>Crie seu acesso com e-mail e senha para entrar no sistema.</p>
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        <form method="POST">
+            <div class="form-group">
+                <label for="usuario">E-mail</label>
+                <input id="usuario" name="usuario" type="email" placeholder="seuemail@dominio.com" required>
+            </div>
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input id="senha" name="senha" type="password" placeholder="Digite sua senha" required>
+            </div>
+            <button class="button" type="submit">Criar conta</button>
+        </form>
+        {% endif %}
+        <div class="footer">Já possui conta? <a href="/login">Voltar para login</a></div>
+    </div>
+</body>
+</html>

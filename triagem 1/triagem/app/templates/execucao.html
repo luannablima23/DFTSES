@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Execução Operacional</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f2f5fb;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            width: 100%;
+            max-width: 520px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+            padding: 24px 28px 28px;
+            position: relative;
+        }
+        .back-link {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            text-decoration: none;
+            color: #2d60d5;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .logo {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            gap: 4px;
+        }
+        .logo img {
+            width: 48px;
+            height: auto;
+            display: block;
+            max-width: 100%;
+        }
+        .logo-text {
+            font-size: 10px;
+            color: #44516a;
+            font-weight: 600;
+        }
+        h1 {
+            text-align: center;
+            font-size: 21px;
+            color: #172033;
+            margin-bottom: 8px;
+            margin-top: 0;
+        }
+        p {
+            font-size: 14px;
+            color: #61708a;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        .options {
+            border: 0;
+            border-radius: 0;
+            padding: 0;
+            margin-bottom: 24px;
+            display: grid;
+            gap: 10px;
+        }
+        label.radio {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 14px 16px;
+            border-radius: 9px;
+            border: 1px solid #dbe4f2;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+            color: #243049;
+            font-weight: 600;
+            min-height: 64px;
+        }
+        label.radio:hover {
+            border-color: #2d60d5;
+            background: #f7f9ff;
+        }
+        input[type="radio"] {
+            accent-color: #2d60d5;
+        }
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .button-back {
+            background: white;
+            color: #2d60d5;
+            border: 1px solid #dbe4f2;
+        }
+        .button-back:hover {
+            background: #d5d5d5;
+        }
+        .button-save {
+            background: #2161e8;
+            color: white;
+        }
+        .button-save:hover {
+            background: #174bb8;
+        }
+        .button-save:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .selected-activity {
+            margin: -6px 0 22px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: #eef5ff;
+            color: #24436d;
+            text-align: left;
+        }
+        .selected-activity strong { display: block; margin-bottom: 4px; color: #24528e; }
+        .selected-activity span { font-size: 13px; }
+        .executor-icon {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            border-radius: 50%;
+            background: #e8f2ff;
+            color: #2d60d5;
+            font-size: 19px;
+        }
+        .radio-copy { display: grid; gap: 3px; }
+        .radio-copy small { color: #7b8aa3; font-size: 11px; font-weight: 400; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <a href="/demanda" class="back-link">← Voltar</a>
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+            <div class="logo-text">DIMENSIONA SES</div>
+        </div>
+
+        <h1>Executor da Atividade</h1>
+        {% if atividade_selecionada %}
+        <div class="selected-activity">
+            <strong>Atividade {{ atividade_numero }} de {{ total_atividades }}</strong>
+            <span>{{ atividade_selecionada }}</span>
+        </div>
+        {% endif %}
+        <p>Selecione o nível do executor desta atividade:</p>
+
+        <form method="POST" id="execucaoForm">
+            <div class="options">
+                <label class="radio">
+                    <input type="radio" name="executor" value="Ensino Superior">
+                    <span class="executor-icon">🎓</span>
+                    <span class="radio-copy"><strong>Ensino Superior</strong><small>Nível de escolaridade: Ensino Superior</small></span>
+                </label>
+                <label class="radio">
+                    <input type="radio" name="executor" value="Ensino Médio">
+                    <span class="executor-icon">🎓</span>
+                    <span class="radio-copy"><strong>Ensino Médio</strong><small>Nível de escolaridade: Ensino Médio</small></span>
+                </label>
+                <label class="radio">
+                    <input type="radio" name="executor" value="Estagiário">
+                    <span class="executor-icon">👤</span>
+                    <span class="radio-copy"><strong>Estagiário</strong><small>Nível de escolaridade: Estagiário</small></span>
+                </label>
+            </div>
+
+            <div class="button-group">
+                <a href="/demanda" class="button button-back">Voltar</a>
+                <button type="submit" class="button button-save" id="saveBtn" disabled>Salvar e Ver Resultado</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const execucaoForm = document.getElementById('execucaoForm');
+        const radioButtons = document.querySelectorAll('input[name="executor"]');
+        const saveBtn = document.getElementById('saveBtn');
+
+        radioButtons.forEach(button => {
+            button.addEventListener('change', () => {
+                saveBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>

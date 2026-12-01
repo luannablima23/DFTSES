@@ -1,0 +1,40 @@
+<svg width="760" height="520" viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração de login designer">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081426" />
+      <stop offset="100%" stop-color="#05101f" />
+    </linearGradient>
+    <linearGradient id="panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1f3d" />
+      <stop offset="100%" stop-color="#11233f" />
+    </linearGradient>
+    <linearGradient id="button" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect width="760" height="520" rx="40" fill="url(#bg)" />
+  <rect x="24" y="24" width="712" height="472" rx="36" fill="rgba(255, 255, 255, 0.05)" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+  <rect x="52" y="58" width="656" height="404" rx="32" fill="url(#panel)" />
+  <rect x="94" y="98" width="200" height="16" rx="8" fill="#3b82f6" />
+  <rect x="94" y="134" width="140" height="10" rx="5" fill="#60a5fa" opacity="0.35" />
+  <rect x="94" y="156" width="190" height="10" rx="5" fill="#60a5fa" opacity="0.22" />
+  <rect x="94" y="178" width="160" height="10" rx="5" fill="#60a5fa" opacity="0.18" />
+  <rect x="94" y="214" width="560" height="260" rx="28" fill="#0b1832" opacity="0.96" />
+  <rect x="120" y="244" width="248" height="16" rx="8" fill="#22d3ee" opacity="0.5" />
+  <rect x="120" y="280" width="420" height="12" rx="6" fill="#7dd3fc" opacity="0.4" />
+  <rect x="120" y="306" width="380" height="12" rx="6" fill="#7dd3fc" opacity="0.35" />
+  <rect x="120" y="332" width="330" height="12" rx="6" fill="#7dd3fc" opacity="0.3" />
+  <rect x="120" y="360" width="220" height="14" rx="7" fill="#7dd3fc" opacity="0.28" />
+  <rect x="120" y="392" width="144" height="42" rx="22" fill="url(#button)" />
+  <circle cx="554" cy="292" r="64" fill="#fbbf24" opacity="0.95" />
+  <circle cx="554" cy="240" r="34" fill="#fb923c" />
+  <rect x="526" y="324" width="56" height="82" rx="24" fill="#2563eb" />
+  <circle cx="514" cy="252" r="18" fill="#2563eb" opacity="0.8" />
+  <circle cx="594" cy="252" r="18" fill="#2563eb" opacity="0.8" />
+  <rect x="328" y="116" width="170" height="100" rx="20" fill="rgba(255,255,255,0.08)" />
+  <rect x="356" y="140" width="88" height="14" rx="7" fill="#22d3ee" />
+  <rect x="356" y="168" width="120" height="10" rx="5" fill="#7dd3fc" opacity="0.55" />
+  <rect x="356" y="188" width="100" height="10" rx="5" fill="#7dd3fc" opacity="0.4" />
+  <rect x="87" y="418" width="146" height="10" rx="5" fill="#7dd3fc" opacity="0.16" />
+</svg>

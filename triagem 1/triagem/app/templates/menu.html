@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .menu-box {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            width: 360px;
+            text-align: center;
+        }
+        .menu-box h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .menu-button {
+            padding: 16px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .menu-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.18);
+        }
+        .btn-primary {
+            background: #8cc152;
+            color: #1f3d22;
+        }
+        .btn-secondary {
+            background: #d2ddc4;
+            color: #20332f;
+        }
+        .btn-admin {
+            background: #667eea;
+            color: white;
+        }
+        .logout-link {
+            display: inline-block;
+            margin-top: 24px;
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-box">
+        <h2>Escolha uma ação</h2>
+        <div class="button-group">
+            <a href="/setor" class="menu-button btn-primary">Cadastrar Atividade</a>
+            <a href="/revisar_atividades" class="menu-button btn-secondary">Consultar Atividades</a>
+            {% if (session.get('perfil') or 'consulta')|lower == 'admin' %}
+            <a href="/relatorio" class="menu-button btn-admin">📊 Relatório (Admin)</a>
+            {% endif %}
+        </div>
+        <a href="/logout" class="logout-link">Sair</a>
+    </div>
+</body>
+</html>

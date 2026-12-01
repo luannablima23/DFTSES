@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f3f5fb;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            color: #2a2d41;
+        }
+        .page-wrapper {
+            width: 100%;
+            max-width: 1120px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .visual-card {
+            background: #ffffff;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 28px 80px rgba(23, 53, 128, 0.12);
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .visual-card img {
+            max-width: 600px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 32px;
+            box-shadow: 0 24px 60px rgba(50, 50, 93, 0.08);
+            padding: 44px 38px;
+            border: 1px solid rgba(112, 111, 211, 0.14);
+        }
+        .login-card p {
+            color: #6b7095;
+            font-size: 15px;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        .form-group {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #4d5277;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .form-group input {
+            width: 100%;
+            border: 1px solid #e2e4f0;
+            background: #f7f8fc;
+            border-radius: 16px;
+            padding: 16px 18px;
+            font-size: 15px;
+            color: #252b45;
+            transition: all 0.2s ease;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #7b5cff;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(123, 92, 255, 0.12);
+        }
+        .link-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            font-size: 14px;
+            color: #7d86b2;
+        }
+        .link-row a {
+            color: #7b5cff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .login-button {
+            width: 100%;
+            border: none;
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, #7b5cff 0%, #6c4eff 100%);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 26px;
+        }
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 32px rgba(123, 92, 255, 0.22);
+        }
+        .signup-note {
+            text-align: center;
+            font-size: 14px;
+            color: #6b7095;
+        }
+        .signup-note a {
+            color: #7b5cff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        @media (max-width: 920px) {
+            .page-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .visual-card {
+                min-height: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="visual-card">
+            <img src="{{ url_for('static', filename='Designer.png') }}" alt="Designer">
+        </div>
+        <div class="login-card">
+            <h1>Login</h1>
+            <p>Entre com suas credenciais para acessar o painel.</p>
+            {% if error %}
+            <div style="background-color: #fee; border: 1px solid #fcc; color: #c33; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 14px;">
+                {{ error }}
+            </div>
+            {% endif %}
+            <form method="POST">
+                <div class="form-group">
+                    <label for="usuario">Usuário</label>
+                    <input id="usuario" name="usuario" type="text" placeholder="Digite seu usuário" required>
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input id="senha" name="senha" type="password" placeholder="Digite sua senha" required>
+                </div>
+                <div class="link-row">
+                    <span></span>
+                    <a href="/esqueceu-senha">Esqueceu a senha?</a>
+                </div>
+                {% if debug_mode %}
+                <div style="background-color: #f0f8ff; border: 1px solid #b0d4ff; color: #0066cc; padding: 10px; border-radius: 8px; margin-bottom: 16px; font-size: 12px;">
+                    ℹ️ <strong>Modo Teste Ativado:</strong> Banco de dados indisponível<br/>
+                    Contas de teste:<br/>
+                    👤 <code>admin</code> / 🔑 <code>admin123</code><br/>
+                    👤 <code>teste</code> / 🔑 <code>teste123</code>
+                </div>
+                {% endif %}
+                <button class="login-button" type="submit">Entrar</button>
+            </form>
+            <div class="signup-note">Não tem uma conta? <a href="/cadastrar">Cadastrar</a></div>
+        </div>
+    </div>
+</body>
+</html>

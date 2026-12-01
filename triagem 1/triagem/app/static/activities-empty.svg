@@ -1,0 +1,18 @@
+<svg width="180" height="150" viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lista de atividades">
+  <rect x="22" y="18" width="104" height="122" rx="12" fill="#f1dfc4" stroke="#4d443e" stroke-width="6"/>
+  <rect x="34" y="30" width="80" height="96" rx="7" fill="#fff0d2" stroke="#4d443e" stroke-width="5"/>
+  <rect x="62" y="10" width="44" height="21" rx="6" fill="#ef6577" stroke="#4d443e" stroke-width="5"/>
+  <g fill="#d7df53" stroke="#4d443e" stroke-width="4">
+    <rect x="43" y="46" width="19" height="19" rx="4"/>
+    <rect x="43" y="78" width="19" height="19" rx="4"/>
+    <rect x="43" y="110" width="19" height="19" rx="4"/>
+  </g>
+  <g fill="none" stroke="#4d443e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m47 55 5 5 9-10"/><path d="m47 87 5 5 9-10"/><path d="m47 119 5 5 9-10"/>
+    <path d="M72 56h29M72 88h29M72 120h29"/>
+  </g>
+  <path d="m122 104 20-56 18 7-20 56-17 10z" fill="#82c7df" stroke="#4d443e" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m138 61 18 7-5 12-18-7z" fill="#d7df53" stroke="#4d443e" stroke-width="4"/>
+  <path d="m122 104 17 7-17 12z" fill="#8b8179" stroke="#4d443e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M143 126c10-8 21-8 29 0" fill="none" stroke="#ef6577" stroke-width="8" stroke-linecap="round"/>
+</svg>

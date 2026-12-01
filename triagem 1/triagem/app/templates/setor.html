@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecionar Setor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #f3f6fb;
+            padding: 30px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 12px 40px rgba(45, 96, 213, 0.15);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo img {
+            width: 120px;
+            height: auto;
+            max-width: 100%;
+        }
+
+        .card h2 {
+            color: #1a1a1a;
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .card .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .form-group label .required {
+            color: #dc3545;
+            margin-left: 4px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e5ec;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #333;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #2d60d5;
+            box-shadow: 0 0 0 4px rgba(45, 96, 213, 0.1);
+        }
+
+        .form-group select:disabled {
+            background: #f5f7fa;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: #2d60d5;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #1e42a0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(45, 96, 213, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #e8e8e8;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            background: #d5d5d5;
+        }
+
+        .btn-back-container {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .flash-message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .flash-message.error {
+            background: #fff5e8;
+            color: #9a6400;
+            border: 1px solid #ffe1b7;
+        }
+
+        .flash-message.success {
+            background: #edf8ee;
+            color: #1f6f39;
+            border: 1px solid #c7ebcf;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 24px;
+            }
+            .card h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+            </div>
+            <h2>Selecionar Setor</h2>
+            <p class="subtitle">Escolha a unidade organizacional para cadastrar a atividade</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" id="form-setor" action="{{ url_for('setor') }}">
+                <!-- SUPERIOR -->
+                <div class="form-group">
+                    <label for="superior">Superintendência <span class="required">*</span></label>
+                    <select name="superior" id="superior" required>
+                        <option value="">Selecione uma superintendência...</option>
+                        {% for superior in superiores %}
+                            <option value="{{ superior }}">{{ superior }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- INFERIOR -->
+                <div class="form-group">
+                    <label for="inferior">Diretoria / Unidade <span class="required">*</span></label>
+                    <select name="inferior" id="inferior" required>
+                        <option value="">Selecione uma diretoria...</option>
+                    </select>
+                    <div class="hint">As opções são carregadas automaticamente ao selecionar a superintendência</div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btn-submit">
+                    ✅ Continuar para Atividades
+                </button>
+            </form>
+
+            <div class="btn-back-container">
+                <a href="/menu" class="btn-back">← Voltar ao Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados das unidades
+        var unidadesData = {{ unidades_json|safe }};
+        var inferioresFallback = {{ inferiores_fallback|safe }};
+
+        console.log('Unidades Data:', unidadesData);
+        console.log('Inferiores Fallback:', inferioresFallback);
+
+        // Elementos
+        var superiorSelect = document.getElementById('superior');
+        var inferiorSelect = document.getElementById('inferior');
+        var btnSubmit = document.getElementById('btn-submit');
+
+        // Função para popular inferiores
+        function popularInferiores(superior) {
+            inferiorSelect.innerHTML = '<option value="">Selecione uma diretoria...</option>';
+
+            if (!superior) {
+                inferiorSelect.disabled = true;
+                return;
+            }
+
+            inferiorSelect.disabled = false;
+
+            var inferiores = [];
+            var unidade = unidadesData[superior];
+
+            if (unidade && unidade.inferiores && unidade.inferiores.length > 0) {
+                inferiores = unidade.inferiores;
+            } else if (inferioresFallback && inferioresFallback.length > 0) {
+                inferiores = inferioresFallback;
+            }
+
+            inferiores.forEach(function(item) {
+                var option = document.createElement('option');
+                option.value = item;
+                option.textContent = item;
+                inferiorSelect.appendChild(option);
+            });
+        }
+
+        // Event Listeners
+        superiorSelect.addEventListener('change', function() {
+            var superior = this.value;
+            popularInferiores(superior);
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Se houver um superior selecionado, carregar inferiores
+            if (superiorSelect.value) {
+                popularInferiores(superiorSelect.value);
+            }
+        });
+    </script>
+</body>
+</html>

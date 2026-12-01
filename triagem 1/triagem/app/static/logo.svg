@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
+  <title>DIMENSIONA SES</title>
+  <defs>
+    <linearGradient id="arrowTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6c342"/>
+      <stop offset="100%" stop-color="#58b14f"/>
+    </linearGradient>
+    <linearGradient id="arrowBottom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a76c7"/>
+      <stop offset="100%" stop-color="#22bbf0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="#ffffff"/>
+  <path d="M100 90 A100 100 0 0 1 300 90" fill="none" stroke="url(#arrowTop)" stroke-width="24" stroke-linecap="round"/>
+  <path d="M110 92 L125 75 L129 98" fill="#f6c342"/>
+  <path d="M300 90 L285 72 L281 95" fill="#58b14f"/>
+  <path d="M100 162 A100 100 0 0 0 300 162" fill="none" stroke="url(#arrowBottom)" stroke-width="24" stroke-linecap="round"/>
+  <path d="M100 162 L118 177 L101 185" fill="#0a76c7"/>
+  <path d="M300 162 L282 177 L299 185" fill="#22bbf0"/>
+  <circle cx="200" cy="130" r="28" fill="#f28f2f"/>
+  <rect x="170" y="150" width="60" height="52" rx="26" fill="#f28f2f"/>
+  <circle cx="200" cy="130" r="14" fill="#ffffff" opacity="0.2"/>
+  <text x="200" y="250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#0d3b61" font-weight="700">DIMENSIONA</text>
+  <text x="200" y="280" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#0d3b61" font-weight="700">SES</text>
+</svg>

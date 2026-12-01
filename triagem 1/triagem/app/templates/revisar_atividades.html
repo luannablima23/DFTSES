@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisar Atividades</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f8fc;
+            padding: 10px 14px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            width: 64px;
+            height: auto;
+            max-width: 100%;
+        }
+
+        .header h1 {
+            font-size: 25px;
+            color: #20324d;
+            font-weight: 700;
+        }
+
+        .button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .button.primary {
+            background: #7dc14d;
+            color: white;
+        }
+
+        .button.primary:hover {
+            background: #69b03c;
+        }
+
+        .button.secondary {
+            background: #e8e8e8;
+            color: #333;
+        }
+
+        .button.secondary:hover {
+            background: #d5d5d5;
+        }
+
+        .activities-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .activity-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f7faff 100%);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 8px 22px rgba(45, 96, 213, 0.08);
+            border: 1px solid #e5ebf7;
+            border-left: 5px solid #2d60d5;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 36px rgba(45, 96, 213, 0.18);
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .activity-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #16304d;
+            margin-bottom: 6px;
+        }
+
+        .activity-setor {
+            font-size: 12px;
+            color: #5b6c87;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .activity-timestamp {
+            font-size: 12px;
+            color: #7d8aa5;
+        }
+
+        .activity-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #edf3ff;
+            color: #2d60d5;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .activity-card > .activity-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .activity-field {
+            background: #fff;
+            border: 1px solid #e7edf8;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .activity-field-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #2d60d5;
+            margin-bottom: 6px;
+        }
+
+        .activity-field-value {
+            color: #24364d;
+            font-size: 14px;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .activity-detail {
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .activity-detail.show {
+            display: block;
+        }
+
+        .activity-detail-label {
+            font-weight: 700;
+            color: #333;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            color: #2d60d5;
+        }
+
+        .activity-detail-value {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .activity-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+        }
+
+        .upload-form {
+            padding: 12px 16px;
+            border: 1px solid #e4eaf3;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 6px 18px rgba(32, 50, 77, 0.06);
+        }
+
+        .upload-form input[type="file"] {
+            flex: 1 1 280px;
+            min-width: 220px;
+        }
+
+        .upload-form .button {
+            padding: 10px 16px;
+            white-space: nowrap;
+        }
+
+        .button.danger {
+            border: 1px solid #ff9a9a;
+            background: #fff7f7;
+            color: #df3030;
+        }
+
+        .action-button.edit {
+            background: #2d60d5;
+            color: white;
+        }
+
+        .action-button.edit:hover {
+            background: #1e42a0;
+        }
+
+        .action-button.save {
+            background: #1f9d63;
+            color: white;
+        }
+
+        .action-button.save:hover {
+            background: #16814f;
+        }
+
+        .activity-editor {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            border: 1px dashed #dbe8ff;
+            border-radius: 14px;
+            background: #f7faff;
+        }
+
+        .activity-editor.show {
+            display: block;
+        }
+
+        .editor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .editor-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .editor-field label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #2d60d5;
+            font-weight: 700;
+        }
+
+        .editor-field input,
+        .editor-field select,
+        .editor-field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dbe4f2;
+            border-radius: 8px;
+            font: inherit;
+            background: white;
+            color: #24364d;
+        }
+
+        .frequency-input-wrapper {
+            position: relative;
+        }
+
+        .frequency-input-wrapper input,
+        .frequency-input-wrapper select {
+            padding-left: 44px;
+        }
+
+        .frequency-input-icon {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            display: grid;
+            width: 26px;
+            height: 26px;
+            place-items: center;
+            transform: translateY(-50%);
+            border-radius: 7px;
+            background: #eef5ff;
+            color: #2d70df;
+            pointer-events: none;
+        }
+
+        .frequency-input-icon svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        .time-input-icon svg {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        .editor-field textarea {
+            min-height: 72px;
+            resize: vertical;
+        }
+
+        .authorized-users-tools {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .authorized-users-tools input {
+            flex: 1 1 220px;
+        }
+
+        .authorized-users-tools button {
+            padding: 8px 10px;
+            border: 1px solid #dbe4f2;
+            border-radius: 8px;
+            background: white;
+            color: #2d60d5;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .action-button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .action-button.view {
+            background: #2d60d5;
+            color: white;
+        }
+
+        .action-button.view:hover {
+            background: #1e42a0;
+        }
+
+        .action-button.delete {
+            background: #f5f5f5;
+            color: #d9534f;
+        }
+
+        .action-button.delete:hover {
+            background: #ffe6e6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #2d60d5;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .flash-messages {
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .flash-message {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .flash-success {
+            background: #edf8ee;
+            color: #1f6f39;
+            border: 1px solid #c7ebcf;
+        }
+        .flash-error {
+            background: #fff5e8;
+            color: #9a6400;
+            border: 1px solid #ffe1b7;
+        }
+        .bulk-permissions {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 12px 14px;
+            background: #ffffff;
+            border: 1px solid #dbe4f2;
+            border-radius: 12px;
+        }
+
+        .bulk-permissions > strong,
+        .bulk-permissions > .bulk-permissions-actions {
+            grid-column: 1 / -1;
+        }
+
+        .bulk-permissions > label:nth-of-type(1),
+        .bulk-permissions > textarea,
+        .bulk-permissions > small:nth-of-type(1) {
+            grid-column: 1;
+        }
+
+        .bulk-permissions > label:nth-of-type(2),
+        .bulk-permissions > input,
+        .bulk-permissions > small:nth-of-type(2) {
+            grid-column: 2;
+        }
+
+        .bulk-permissions strong {
+            color: #20324d;
+            font-size: 14px;
+        }
+
+        .bulk-permissions label {
+            margin-bottom: -4px;
+            color: #20324d;
+            font-size: 11px;
+        }
+
+        .bulk-permissions small {
+            color: #73839a;
+            font-size: 10px;
+            line-height: 1.35;
+        }
+        .bulk-permissions textarea {
+            width: 100%;
+            min-height: 72px;
+            padding: 8px;
+            border: 1px solid #dbe4f2;
+            border-radius: 8px;
+            resize: vertical;
+            font: inherit;
+        }
+        .bulk-permissions input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dbe4f2;
+            border-radius: 8px;
+            font: inherit;
+        }
+        .bulk-permissions-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .bulk-permissions-actions button {
+            padding: 8px 12px;
+            font-size: 11px;
+        }
+        .bulk-permissions-actions button {
+            padding: 10px 12px;
+            border: 0;
+            border-radius: 8px;
+            background: #2d60d5;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .bulk-permissions-actions button.secondary {
+            background: #e8eef8;
+            color: #24364d;
+        }
+        .card-number {
+            display: inline-flex;
+            margin-bottom: 10px;
+            padding: 5px 9px;
+            border-radius: 6px;
+            background: #edf3ff;
+            color: #2d60d5;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .activity-card.card-highlighted {
+            border-left-color: #ffb000;
+            box-shadow: 0 0 0 3px rgba(255, 176, 0, 0.18), 0 16px 36px rgba(45, 96, 213, 0.18);
+        }
+        .card-selector {
+            margin-right: 8px;
+            accent-color: #2d60d5;
+        }
+
+        @media (max-width: 760px) {
+            body { padding: 16px; }
+            .activities-list { grid-template-columns: 1fr; }
+            .header h1 { font-size: 22px; }
+            .bulk-permissions { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .activity-card > .activity-grid { grid-template-columns: 1fr; }
+            .bulk-permissions { grid-template-columns: 1fr; }
+            .bulk-permissions > label,
+            .bulk-permissions > textarea,
+            .bulk-permissions > input,
+            .bulk-permissions > small { grid-column: 1; }
+            .header-left { align-items: flex-start; }
+            .logo img { width: 52px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/menu" class="back-link">← Voltar ao Menu</a>
+
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='Designer.png') }}" alt="Logo">
+                </div>
+                <h1>Revisar Atividades</h1>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                <div class="flash-message {% if category == 'success' %}flash-success{% else %}flash-error{% endif %}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        {% endwith %}
+
+        <form class="upload-form" method="post" enctype="multipart/form-data" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px;">
+            <input type="file" name="planilha" accept=".xlsx,.xls" required style="padding:10px; border:1px solid #ddd; border-radius:8px; background:white;">
+            <button type="submit" class="button primary">Carregar planilha</button>
+            <button type="button" class="button secondary" onclick="window.location.href='/revisar_atividades'">Mostrar cadastrados</button>
+            <button type="button" class="button danger" onclick="if (confirm('{{ 'Deseja realmente apagar todos os cards cadastrados? Essa ação não pode ser desfeita.' if user_perfil == 'admin' else 'Deseja realmente apagar todos os seus cards? Essa ação não pode ser desfeita.' }}')) { document.getElementById('excluir-todas-form').submit(); }">🗑️ {{ 'Apagar todos os cards' if user_perfil == 'admin' else 'Apagar meus cards' }}</button>
+        </form>
+
+        <form method="get" class="upload-form" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px;">
+            <label for="usuario_filtro" style="font-weight:700; color:#20324d;">Filtrar por criador:</label>
+            <input type="search" name="usuario_filtro" id="usuario_filtro" list="usuarios-criadores" value="{{ filtro_usuario }}" placeholder="Digite o nome ou usuário" style="padding:10px 12px; border:1px solid #dbe4f2; border-radius:8px; min-width:220px; background:white; color:#24364d;">
+            <label for="card_filtro" style="font-weight:700; color:#20324d;">Filtrar por número do card:</label>
+            <input type="search" name="card_filtro" id="card_filtro" value="{{ card_filtro }}" placeholder="Ex.: 1, 12 ou Card 12" style="padding:10px 12px; border:1px solid #dbe4f2; border-radius:8px; min-width:180px; background:white; color:#24364d;">
+            <label for="palavra_filtro" style="font-weight:700; color:#20324d;">Palavra na atividade:</label>
+            <input type="search" name="palavra_filtro" id="palavra_filtro" value="{{ palavra_filtro }}" placeholder="Ex.: reunião, cadastro, triagem" style="padding:10px 12px; border:1px solid #dbe4f2; border-radius:8px; min-width:220px; background:white; color:#24364d;">
+            <datalist id="usuarios-criadores">
+                {% for usuario in usuarios %}
+                <option value="{{ usuario }}">
+                {% endfor %}
+            </datalist>
+            <button type="submit" class="button secondary">Filtrar</button>
+            {% if filtro_usuario or palavra_filtro or card_filtro %}
+            <a href="{{ url_for('revisar_atividades') }}" class="button secondary">Limpar</a>
+            {% endif %}
+        </form>
+        <form id="excluir-todas-form" method="post" action="{{ url_for('excluir_todas_atividades') }}" style="display:none;"></form>
+
+        {% if user_perfil == 'admin' and atividades %}
+        <form class="bulk-permissions" method="post" action="{{ url_for('autorizar_atividades') }}" id="bulk-permissions-form">
+            <strong>Permissão em massa</strong>
+            <label for="bulk-allowed-users">Usuários autorizados</label>
+            <textarea id="bulk-allowed-users" name="allowed_users" placeholder="Digite os usuários separados por vírgula ou uma linha por usuário"></textarea>
+            <small>Exemplo: admin.teste@exemplo.com, usuario.teste@exemplo.com. Depois escolha os cards abaixo ou aplique em todos.</small>
+            <label for="card-numbers">Números dos cards</label>
+            <input id="card-numbers" type="text" placeholder="Exemplo: 1, 3, 5-8">
+            <small>Informe os cards que receberão a permissão. Deixe vazio para usar as caixas marcadas.</small>
+            <div class="bulk-permissions-actions">
+                <button type="submit" name="scope" value="selected">Aplicar aos cards marcados</button>
+                <button type="submit" name="scope" value="all">Aplicar a todos os cards</button>
+                <button type="button" class="secondary" id="select-all-cards">Marcar todos os cards</button>
+            </div>
+        </form>
+        {% endif %}
+
+        {% if atividades %}
+        <div class="activities-list">
+            {% for atividade in atividades %}
+            {% set is_mapping = atividade is mapping %}
+            {% set produto = atividade.get('produto') if is_mapping else atividade[2] %}
+            {% set setor = atividade.get('setor_nome') if is_mapping else atividade[1] %}
+            {% set executor = atividade.get('executor') if is_mapping else '' %}
+            {% set tempo = atividade.get('tempo') if is_mapping else '' %}
+            {% set volume = atividade.get('volume') if is_mapping else '' %}
+            {% set frequencia = atividade.get('frequencia') if is_mapping else '' %}
+            {% set carga_mes = atividade.get('cargaMes') if is_mapping else '' %}
+            {% set carga_ano = atividade.get('cargaAno') if is_mapping else '' %}
+            {% set timestamp = atividade.get('timestamp') if is_mapping else atividade[5] %}
+            {% set atividades_text = atividade.get('atividades') if is_mapping else atividade[3] %}
+            {% set comentarios = atividade.get('comentarios') if is_mapping else atividade[4] %}
+            {% set usuario = atividade.get('usuario_id') if is_mapping else '' %}
+            {% set atividade_id = atividade.get('id') if is_mapping else atividade[0] %}
+            {% set card_number = atividade.get('card_number', loop.index) if is_mapping else loop.index %}
+            <article class="activity-card{% if card_filtro and (card_filtro|lower|replace('card ', '')|replace('card', '')|trim == (card_number|string)|trim) %} card-highlighted{% endif %}" id="atividade-{{ atividade_id }}">
+                {% if user_perfil == 'admin' and atividade_id is not none %}
+                <label class="card-number"><input class="card-selector" type="checkbox" name="atividade_ids" value="{{ atividade_id }}" data-card-number="{{ card_number }}" form="bulk-permissions-form">Card {{ card_number }}</label>
+                {% else %}
+                <span class="card-number">Card {{ card_number }}</span>
+                {% endif %}
+                <header class="activity-header">
+                    <div>
+                        <div class="activity-title" data-display-target="produto">{{ produto or 'Produto não informado' }}</div>
+                        <div class="activity-setor" data-display-target="setor_nome">{{ setor or 'Setor não informado' }}</div>
+                        <div class="activity-timestamp">{{ timestamp or 'Data não registrada' }}</div>
+                    </div>
+                    <span class="activity-badge">{{ 'Planilha' if is_mapping else 'Cadastro' }}</span>
+                </header>
+
+                <section class="activity-grid">
+                    {% if executor %}
+                    <div class="activity-field"><span class="activity-field-label">Executor</span><div class="activity-field-value" data-display-target="executor">{{ executor }}</div></div>
+                    {% endif %}
+                    {% if tempo %}
+                    <div class="activity-field"><span class="activity-field-label">Tempo</span><div class="activity-field-value" data-display-target="tempo">{{ tempo }}</div></div>
+                    {% endif %}
+                    {% if volume %}
+                    <div class="activity-field"><span class="activity-field-label">Volume</span><div class="activity-field-value" data-display-target="volume">{{ volume }}</div></div>
+                    {% endif %}
+                    {% if frequencia %}
+                    <div class="activity-field"><span class="activity-field-label">Frequência</span><div class="activity-field-value" data-display-target="frequencia">{{ frequencia }}</div></div>
+                    {% endif %}
+                    {% if carga_mes %}
+                    <div class="activity-field"><span class="activity-field-label">Carga/Mês</span><div class="activity-field-value" data-display-target="cargaMes">{{ carga_mes }}</div></div>
+                    {% endif %}
+                    {% if carga_ano %}
+                    <div class="activity-field"><span class="activity-field-label">Carga/Ano</span><div class="activity-field-value" data-display-target="cargaAno">{{ carga_ano }}</div></div>
+                    {% endif %}
+                    <div class="activity-field"><span class="activity-field-label">Atividades</span><div class="activity-field-value" data-display-target="atividades">{{ atividades_text or '—' }}</div></div>
+                    {% if comentarios %}
+                    <div class="activity-field"><span class="activity-field-label">Comentários</span><div class="activity-field-value" data-display-target="comentarios">{{ comentarios }}</div></div>
+                    {% endif %}
+                    {% if usuario %}
+                    <div class="activity-field"><span class="activity-field-label">Usuário</span><div class="activity-field-value" data-display-target="usuario_id">{{ usuario }}</div></div>
+                    {% endif %}
+                    {% if atividade.allowed_users %}
+                    <div class="activity-field"><span class="activity-field-label">Usuários autorizados</span><div class="activity-field-value">{{ atividade.allowed_users }}</div></div>
+                    {% endif %}
+                </section>
+
+                {% set campos_extra = atividade.get('campos_planilha', atividade.get('extra_fields', {})) if is_mapping else {} %}
+                {% if campos_extra %}
+                <section class="activity-grid" style="margin-top: 10px;">
+                    <div class="activity-field" style="grid-column: 1 / -1; background: #f7faff; border-color: #dbe8ff;">
+                        <span class="activity-field-label">Campos da planilha</span>
+                        <div class="activity-field-value">Todos os valores originais da linha carregada aparecem aqui.</div>
+                    </div>
+                    {% for key, value in campos_extra.items() %}
+                    <div class="activity-field">
+                        <span class="activity-field-label">{{ key|replace('_', ' ')|title }}</span>
+                        <div class="activity-field-value">{{ value }}</div>
+                    </div>
+                    {% endfor %}
+                </section>
+                {% endif %}
+
+                <div class="activity-actions">
+                    <button type="button" class="action-button edit" data-action="edit">✏️ Editar</button>
+                    {% if atividade_id is not none %}
+                    <form method="post" action="{{ url_for('excluir_atividade', atividade_id=atividade_id) }}" style="flex: 1; display: flex;" onsubmit="return confirm('Deseja realmente excluir esta atividade?');">
+                        <button type="submit" class="action-button delete">🗑️ Excluir</button>
+                    </form>
+                    {% endif %}
+                </div>
+
+                <form class="activity-editor" data-editor-form method="post" onsubmit="calcularCargas(this); return true;" action="{{ url_for('salvar_atividade', atividade_id=atividade_id) }}">
+                    <input type="hidden" name="atividade_id" value="{{ atividade_id or '' }}">
+                    <!-- hidden copies to ensure values are submitted even if inputs are readonly -->
+                    <input type="hidden" name="cargaMes_hidden" class="cargaMes-hidden" value="{{ carga_mes or '' }}">
+                    <input type="hidden" name="cargaAno_hidden" class="cargaAno-hidden" value="{{ carga_ano or '' }}">
+                    <div class="editor-grid">
+                        <div class="editor-field"><label>Produto</label><input type="text" name="produto" value="{{ produto or '' }}"></div>
+                        <div class="editor-field"><label>Setor</label><input type="text" name="setor_nome" value="{{ setor or '' }}"></div>
+                        <div class="editor-field"><label>Executor</label><input type="text" name="executor" value="{{ executor or '' }}"></div>
+                        <div class="editor-field"><label>Tempo</label><div class="frequency-input-wrapper"><span class="frequency-input-icon time-input-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><rect x="260" y="30" width="88" height="28" rx="14" fill="#ff7180"/><rect x="284" y="78" width="48" height="28" fill="#d9f5fa"/><circle cx="308" cy="300" r="174" fill="#fff" stroke="#58d4e8" stroke-width="28"/><circle cx="308" cy="300" r="143" fill="none" stroke="#000" stroke-width="12"/><path d="M308 300 267 259M308 300l72-72" fill="none" stroke="#000" stroke-width="20" stroke-linecap="round"/><circle cx="308" cy="300" r="30" fill="#ff7180" stroke="#000" stroke-width="14"/><path d="M308 190v-10M308 420v-10M198 300h-10M428 300h-10" stroke="#000" stroke-width="20" stroke-linecap="round"/></svg></span><input type="text" name="tempo" value="{{ tempo or '' }}" placeholder="hh:mm"></div></div>
+                        <div class="editor-field"><label>Volume</label><div class="frequency-input-wrapper"><span class="frequency-input-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M80 420h350" fill="none" stroke="#252a5a" stroke-width="24" stroke-linecap="round"/><rect x="105" y="300" width="48" height="120" rx="10" fill="#ffab2e" stroke="#252a5a" stroke-width="18"/><rect x="190" y="235" width="48" height="185" rx="10" fill="#cfe0f0" stroke="#252a5a" stroke-width="18"/><rect x="275" y="265" width="48" height="155" rx="10" fill="#ffab2e" stroke="#252a5a" stroke-width="18"/><rect x="360" y="175" width="48" height="245" rx="10" fill="#cfe0f0" stroke="#252a5a" stroke-width="18"/><circle cx="180" cy="170" r="92" fill="#fff" stroke="#252a5a" stroke-width="20"/><path d="m130 185 48-45 35 34 55-58" fill="none" stroke="#252a5a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="m105 245-45 55" fill="none" stroke="#252a5a" stroke-width="24" stroke-linecap="round"/><path d="M95 225 43 277" fill="none" stroke="#2874c6" stroke-width="38" stroke-linecap="round"/></svg></span><input type="number" name="volume" value="{{ volume or '' }}" min="1"></div></div>
+                        <div class="editor-field"><label>Frequência</label><div class="frequency-input-wrapper"><span class="frequency-input-icon" aria-hidden="true"><svg viewBox="0 0 512 512"><rect x="24" y="120" width="416" height="352" rx="25" fill="#e6e6e6"/><rect x="24" y="72" width="416" height="104" rx="25" fill="#ff4b5c"/><path d="M72 48v48M152 48v48M232 48v48M312 48v48M392 48v48" stroke="#ffd166" stroke-width="24" stroke-linecap="round"/><path d="M72 220h48v48H72zM152 220h48v48h-48zM232 220h48v48h-48zM312 220h48v48h-48zM72 300h48v48H72zM152 300h48v48h-48zM232 300h48v48h-48zM312 300h48v48h-48zM72 380h48v48H72zM152 380h48v48h-48zM232 380h48v48h-48z" fill="none" stroke="#000" stroke-width="16" stroke-linejoin="round"/><circle cx="382" cy="382" r="100" fill="#a8df00" stroke="#000" stroke-width="16"/><path d="m328 382 36 36 72-76" fill="none" stroke="#000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="m328 382 36 36 72-76" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></span><input type="text" name="frequencia" value="{{ frequencia or '' }}" placeholder="mensal"></div></div>
+                        <div class="editor-field"><label>Carga/Mês</label><input type="text" name="cargaMes" value="{{ carga_mes or '' }}" readonly></div>
+                        <div class="editor-field"><label>Carga/Ano</label><input type="text" name="cargaAno" value="{{ carga_ano or '' }}" readonly></div>
+                        <div class="editor-field" style="grid-column: 1 / -1;"><label>Atividades</label><textarea name="atividades">{{ atividades_text or '' }}</textarea></div>
+                        {% if user_perfil == 'admin' %}
+                        {% set allowed_list = atividade.allowed_users.split(',') if atividade.allowed_users else [] %}
+                        <div class="editor-field" style="grid-column: 1 / -1;">
+                            <label>Usuários autorizados</label>
+                            <div class="authorized-users-tools">
+                                <input type="search" data-user-filter placeholder="Filtrar usuários...">
+                                <button type="button" data-select-filtered>Selecionar exibidos</button>
+                                <button type="button" data-clear-users>Limpar seleção</button>
+                            </div>
+                            <select name="allowed_users" multiple size="5">
+                                {% for usuario in usuarios %}
+                                <option value="{{ usuario }}" data-user-option {% if usuario in allowed_list %}selected{% endif %}>{{ usuario }}</option>
+                                {% endfor %}
+                            </select>
+                            <small>Use o filtro e clique em “Selecionar exibidos” para autorizar vários usuários de uma vez.</small>
+                        </div>
+                        {% else %}
+                        <div class="editor-field"><label>Usuários autorizados</label><input type="text" name="allowed_users" value="{{ atividade.allowed_users if atividade else '' }}" placeholder="Separe por vírgula: user1,user2"></div>
+                        {% endif %}
+                        <div class="editor-field" style="grid-column: 1 / -1;"><label>Comentários</label><textarea name="comentarios">{{ comentarios or '' }}</textarea></div>
+                    </div>
+                    <div class="editor-actions">
+                        <button type="button" class="action-button secondary" data-editor-cancel>Cancelar</button>
+                        <button type="submit" class="action-button edit" data-editor-save>Salvar alterações</button>
+                    </div>
+                </form>
+            </article>
+            {% endfor %}
+        </div>
+        <div class="review-action-row" style="display:flex; justify-content:flex-end; margin-top:18px; margin-bottom:8px;">
+            <button type="button" class="button primary" data-action="save-outside">💾 Salvar</button>
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
+            <a href="/setor" class="button primary" style="flex: 1;">+ Cadastrar Atividade</a>
+            <a href="/menu" class="button secondary" style="flex: 1;">← Voltar ao Menu</a>
+        </div>
+                {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">📋</div>
+            <h2>Nenhuma atividade cadastrada</h2>
+            <p>Comece cadastrando uma nova atividade para vê-la aqui.</p>
+            <a href="/setor" class="button primary" style="margin-top: 20px;">+ Cadastrar Atividade</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function normalizarTexto(texto) {
+            return String(texto || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function substituirInputPorSelect(input, opcoes) {
+            if (!input) return null;
+
+            const select = document.createElement('select');
+            select.name = input.name;
+            const valorAtual = input.value.trim();
+            const valorNormalizado = normalizarTexto(valorAtual);
+            const opcaoAtual = opcoes.find(function (opcao) {
+                return normalizarTexto(opcao.value) === valorNormalizado;
+            });
+
+            const placeholder = document.createElement('option');
+            placeholder.value = '';
+            placeholder.textContent = 'Selecione uma opção';
+            select.appendChild(placeholder);
+
+            if (valorAtual && !opcaoAtual) {
+                const opcaoLegada = document.createElement('option');
+                opcaoLegada.value = valorAtual;
+                opcaoLegada.textContent = valorAtual;
+                select.appendChild(opcaoLegada);
+            }
+
+            opcoes.forEach(function (opcao) {
+                const elemento = document.createElement('option');
+                elemento.value = opcao.value;
+                elemento.textContent = opcao.label;
+                select.appendChild(elemento);
+            });
+
+            select.value = opcaoAtual ? opcaoAtual.value : valorAtual;
+            input.replaceWith(select);
+            return select;
+        }
+
+        function validarTempo(tempo) {
+            // accept hh:mm or hh:mm:ss
+            return /^\d{1,2}:\d{2}(:\d{2})?$/.test(tempo);
+        }
+
+        function formatarTempo(totalMinutos) {
+            const totalMinutosArredondado = Math.round(totalMinutos);
+            const horas = Math.floor(totalMinutosArredondado / 60);
+            const minutos = totalMinutosArredondado % 60;
+            return String(horas).padStart(2, '0') + ':' + String(minutos).padStart(2, '0');
+        }
+
+        function calcularCargas(form) {
+            const tempoInput = form.querySelector('input[name="tempo"]');
+            const volumeInput = form.querySelector('input[name="volume"]');
+            const frequenciaInput = form.querySelector('select[name="frequencia"], input[name="frequencia"]');
+            const cargaMesInput = form.querySelector('input[name="cargaMes"]');
+            const cargaAnoInput = form.querySelector('input[name="cargaAno"]');
+
+            const tempo = (tempoInput?.value || '').trim();
+            const volumeTxt = (volumeInput?.value || '').trim();
+            const frequencia = normalizarTexto(frequenciaInput?.value || '');
+
+            if (!tempo || !validarTempo(tempo) || !volumeTxt || Number.isNaN(Number(volumeTxt)) || !frequencia) {
+                if (cargaMesInput) cargaMesInput.value = '';
+                if (cargaAnoInput) cargaAnoInput.value = '';
+                return;
+            }
+
+            const partes = tempo.split(':');
+            // support hh:mm or hh:mm:ss
+            let horas = 0;
+            let minutos = 0;
+            if (partes.length === 1) {
+                minutos = parseInt(partes[0], 10) || 0;
+            } else {
+                horas = parseInt(partes[0], 10) || 0;
+                minutos = parseInt(partes[1], 10) || 0;
+            }
+            const volume = parseInt(volumeTxt, 10) || 0;
+
+            const fatoresFreq = {
+                diaria: 22,
+                semanal: 4,
+                quinzenal: 2,
+                mensal: 1,
+                bimestral: 0.5,
+                trimestral: 1 / 3,
+                quadrimestral: 0.25,
+                semestral: 1 / 6,
+                anual: 1 / 12
+            };
+
+            const fatorMes = fatoresFreq[frequencia] || 0;
+            if (!fatorMes) {
+                if (cargaMesInput) cargaMesInput.value = '';
+                if (cargaAnoInput) cargaAnoInput.value = '';
+                return;
+            }
+
+            const minutosPorItem = (horas * 60) + minutos;
+            const totalMinMes = minutosPorItem * volume * fatorMes;
+            const totalMinAno = totalMinMes * 12;
+
+            if (cargaMesInput) cargaMesInput.value = formatarTempo(totalMinMes);
+            if (cargaAnoInput) cargaAnoInput.value = formatarTempo(totalMinAno);
+            // also copy to hidden fields so readonly inputs still submit
+            const hiddenMes = form.querySelector('.cargaMes-hidden');
+            const hiddenAno = form.querySelector('.cargaAno-hidden');
+            if (hiddenMes) hiddenMes.value = cargaMesInput ? cargaMesInput.value : '';
+            if (hiddenAno) hiddenAno.value = cargaAnoInput ? cargaAnoInput.value : '';
+        }
+
+        function salvarCard(form) {
+            const card = form.closest('.activity-card');
+            calcularCargas(form);
+
+            const values = {};
+            form.querySelectorAll('input, select, textarea').forEach(function (field) {
+                values[field.name] = field.value.trim();
+            });
+
+            const titleNode = card.querySelector('.activity-title');
+            const sectorNode = card.querySelector('.activity-setor');
+            titleNode.textContent = values.produto || 'Produto não informado';
+            sectorNode.textContent = values.setor_nome || 'Setor não informado';
+
+            card.querySelectorAll('[data-display-target]').forEach(function (node) {
+                const key = node.getAttribute('data-display-target');
+                const value = values[key] || values[key.toLowerCase()] || '';
+                node.textContent = value || '—';
+            });
+
+            form.classList.remove('show');
+        }
+
+        const volumeSuggestions = document.createElement('datalist');
+        volumeSuggestions.id = 'sugestoes-volume';
+        [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 50, 75, 100, 200, 500, 1000].forEach(function (value) {
+            const option = document.createElement('option');
+            option.value = String(value);
+            volumeSuggestions.appendChild(option);
+        });
+        document.body.appendChild(volumeSuggestions);
+
+        document.querySelectorAll('[data-editor-form]').forEach(function (form) {
+            const card = form.closest('.activity-card');
+            const openButton = card ? card.querySelector('[data-action="edit"]') : null;
+            const saveActionButton = card ? card.querySelector('[data-action="save"]') : null;
+            const cancelButton = form.querySelector('[data-editor-cancel]');
+            const saveButton = form.querySelector('[data-editor-save]');
+
+            const executorSelect = substituirInputPorSelect(
+                form.querySelector('input[name="executor"]'),
+                [
+                    { value: 'Ensino Médio', label: 'Ensino Médio' },
+                    { value: 'Ensino Superior', label: 'Ensino Superior' },
+                    { value: 'Estagiário', label: 'Estagiário' }
+                ]
+            );
+            const tempoInput = form.querySelector('input[name="tempo"]');
+            if (tempoInput) {
+                const partesTempo = tempoInput.value.trim().split(':');
+                const tempoValido = partesTempo.length >= 2 && /^\d{1,2}$/.test(partesTempo[0]) && /^\d{2}$/.test(partesTempo[1]);
+                const tempoNormalizado = tempoValido ? partesTempo[0].padStart(2, '0') + ':' + partesTempo[1] : '';
+                tempoInput.value = '';
+                tempoInput.type = 'time';
+                tempoInput.step = '60';
+                tempoInput.value = tempoNormalizado;
+            }
+            const volumeInput = form.querySelector('input[name="volume"]');
+            if (volumeInput) volumeInput.setAttribute('list', volumeSuggestions.id);
+            const frequenciaInput = substituirInputPorSelect(
+                form.querySelector('input[name="frequencia"]'),
+                [
+                    { value: 'diária', label: 'Diária' },
+                    { value: 'semanal', label: 'Semanal' },
+                    { value: 'quinzenal', label: 'Quinzenal' },
+                    { value: 'mensal', label: 'Mensal' },
+                    { value: 'bimestral', label: 'Bimestral' },
+                    { value: 'trimestral', label: 'Trimestral' },
+                    { value: 'quadrimestral', label: 'Quadrimestral' },
+                    { value: 'semestral', label: 'Semestral' },
+                    { value: 'anual', label: 'Anual' }
+                ]
+            );
+            const userFilter = form.querySelector('[data-user-filter]');
+            const userSelect = form.querySelector('select[name="allowed_users"]');
+            const selectFilteredButton = form.querySelector('[data-select-filtered]');
+            const clearUsersButton = form.querySelector('[data-clear-users]');
+
+            if (userFilter && userSelect) {
+                userFilter.addEventListener('input', function () {
+                    const filter = userFilter.value.trim().toLowerCase();
+                    userSelect.querySelectorAll('[data-user-option]').forEach(function (option) {
+                        option.hidden = !option.textContent.toLowerCase().includes(filter);
+                    });
+                });
+            }
+
+            if (selectFilteredButton && userSelect) {
+                selectFilteredButton.addEventListener('click', function () {
+                    userSelect.querySelectorAll('[data-user-option]').forEach(function (option) {
+                        if (!option.hidden) option.selected = true;
+                    });
+                });
+            }
+
+            if (clearUsersButton && userSelect) {
+                clearUsersButton.addEventListener('click', function () {
+                    userSelect.querySelectorAll('[data-user-option]').forEach(function (option) {
+                        option.selected = false;
+                    });
+                });
+            }
+
+            function atualizarCampos() {
+                calcularCargas(form);
+            }
+
+            if (openButton) {
+                openButton.addEventListener('click', function () {
+                    atualizarCampos();
+                    form.classList.add('show');
+                });
+            }
+
+            if (saveActionButton) {
+                saveActionButton.addEventListener('click', function () {
+                    form.classList.add('show');
+                    salvarCard(form);
+                });
+            }
+
+            if (cancelButton) {
+                cancelButton.addEventListener('click', function () {
+                    form.classList.remove('show');
+                });
+            }
+
+            if (tempoInput) tempoInput.addEventListener('input', atualizarCampos);
+            if (volumeInput) volumeInput.addEventListener('input', atualizarCampos);
+            if (frequenciaInput) frequenciaInput.addEventListener('change', atualizarCampos);
+
+            if (saveButton) {
+                saveButton.addEventListener('click', function () {
+                    // ensure cargas are recalculated right before submit
+                    calcularCargas(form);
+                    // small delay to allow hidden copies to update, then update UI
+                    setTimeout(function(){ salvarCard(form); }, 10);
+                });
+            }
+        });
+
+        const selectAllCardsButton = document.getElementById('select-all-cards');
+        if (selectAllCardsButton) {
+            selectAllCardsButton.addEventListener('click', function () {
+                document.querySelectorAll('.card-selector').forEach(function (checkbox) {
+                    checkbox.checked = true;
+                });
+            });
+        }
+
+        const cardNumbersInput = document.getElementById('card-numbers');
+        if (cardNumbersInput) {
+            cardNumbersInput.addEventListener('input', function () {
+                const requestedNumbers = new Set();
+                cardNumbersInput.value.split(',').forEach(function (part) {
+                    const range = part.trim().match(/^(\d+)\s*-\s*(\d+)$/);
+                    if (range) {
+                        const start = Math.min(Number(range[1]), Number(range[2]));
+                        const end = Math.max(Number(range[1]), Number(range[2]));
+                        for (let number = start; number <= end; number += 1) {
+                            requestedNumbers.add(number);
+                        }
+                    } else if (/^\d+$/.test(part.trim())) {
+                        requestedNumbers.add(Number(part.trim()));
+                    }
+                });
+                document.querySelectorAll('.card-selector').forEach(function (checkbox) {
+                    checkbox.checked = requestedNumbers.has(Number(checkbox.dataset.cardNumber));
+                });
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', function () {
+            const highlightedCards = document.querySelectorAll('.card-highlighted');
+            if (highlightedCards.length > 0) {
+                highlightedCards[0].scrollIntoView({ behavior: 'auto', block: 'center' });
+                highlightedCards[0].classList.add('activity-card-focused');
+                return;
+            }
+
+            if (!window.location.hash.startsWith('#atividade-')) {
+                return;
+            }
+            const card = document.querySelector(window.location.hash);
+            if (card) {
+                card.scrollIntoView({ behavior: 'auto', block: 'center' });
+                card.classList.add('activity-card-focused');
+            }
+        });
+    </script>
+</body>
+</html>
