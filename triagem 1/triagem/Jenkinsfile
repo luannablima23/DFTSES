@@ -13,6 +13,7 @@ pipeline {
 
     environment {
         // Harbor
+        PROJECT_DIR = 'triagem 1/triagem'
         HARBOR_URL = 'harbor.saude.mg.gov.br'
         HARBOR_PROJECT = 'rh'
         APP_NAME = 'triagem'
