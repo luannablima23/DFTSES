@@ -1,0 +1,7 @@
+services:
+  triagem:
+    image: harbor.saude.mg.gov.br/rh/triagem:${IMAGE_TAG:-local}
+
+    build:
+      context: .
+      dockerfile: Dockerfile
