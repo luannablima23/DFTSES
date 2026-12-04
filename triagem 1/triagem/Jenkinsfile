@@ -12,8 +12,10 @@ pipeline {
     }
 
     environment {
-        // Harbor
+        // Diretorio da aplicacao no GitHub
         PROJECT_DIR = 'triagem 1/triagem'
+
+        // Harbor
         HARBOR_URL = 'harbor.saude.mg.gov.br'
         HARBOR_PROJECT = 'rh'
         APP_NAME = 'triagem'
@@ -45,27 +47,50 @@ pipeline {
         }
 
         // -------------------------------------------------
-        // 2. VALIDAR ARQUIVOS
+        // 2. VALIDAR ARQUIVOS DO PROJETO
         // -------------------------------------------------
 
         stage('Validar arquivos do projeto') {
             steps {
-                sh '''
-                    set -eu
+                dir("${PROJECT_DIR}") {
+                    sh '''
+                        set -eu
 
-                    git log -1 --oneline
+                        echo "Diretorio atual:"
+                        pwd
 
-                    test -f Dockerfile
-                    test -f docker-compose.yml
+                        echo "Arquivos encontrados:"
+                        ls -lah
 
-                    docker version
-                    docker compose version
-                    docker compose config --quiet
+                        echo "Commit recebido:"
+                        git log -1 --oneline
 
-                    EXPECTED_IMAGE="$HARBOR_URL/$HARBOR_PROJECT/$APP_NAME:$IMAGE_TAG"
+                        echo "Validando Dockerfile..."
 
-                    test "$(docker compose config --images)" = "$EXPECTED_IMAGE"
-                '''
+                        if [ ! -f Dockerfile ]; then
+                            echo "ERRO: Dockerfile nao encontrado."
+                            exit 1
+                        fi
+
+                        echo "Validando Docker Compose..."
+
+                        if [ ! -f docker-compose.yml ]; then
+                            echo "ERRO: docker-compose.yml nao encontrado."
+                            exit 1
+                        fi
+
+                        docker version
+                        docker compose version
+
+                        docker compose config --quiet
+
+                        EXPECTED_IMAGE="$HARBOR_URL/$HARBOR_PROJECT/$APP_NAME:$IMAGE_TAG"
+
+                        echo "Imagem esperada: $EXPECTED_IMAGE"
+
+                        test "$(docker compose config --images)" = "$EXPECTED_IMAGE"
+                    '''
+                }
             }
         }
 
@@ -75,47 +100,53 @@ pipeline {
 
         stage('Build e Push para o Harbor') {
             steps {
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: 'harbor-rh-push',
-                        usernameVariable: 'HARBOR_USER',
-                        passwordVariable: 'HARBOR_PASSWORD'
-                    )
-                ]) {
-                    sh '''
-                        set -eu
-                        set +x
+                dir("${PROJECT_DIR}") {
+                    withCredentials([
+                        usernamePassword(
+                            credentialsId: 'harbor-rh-push',
+                            usernameVariable: 'HARBOR_USER',
+                            passwordVariable: 'HARBOR_PASSWORD'
+                        )
+                    ]) {
+                        sh '''
+                            set -eu
+                            set +x
 
-                        # Isolar credenciais Docker por build
-                        export DOCKER_CONFIG="$(mktemp -d)"
+                            # Isolar credenciais Docker
+                            export DOCKER_CONFIG="$(mktemp -d)"
 
-                        chmod 700 "$DOCKER_CONFIG"
+                            chmod 700 "$DOCKER_CONFIG"
 
-                        trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+                            trap 'rm -rf "$DOCKER_CONFIG"' EXIT
 
-                        # Configurar proxy
-                        export HTTP_PROXY="$PROXY_URL"
-                        export HTTPS_PROXY="$PROXY_URL"
-                        export NO_PROXY="$NO_PROXY_LIST"
+                            # Configurar proxy corporativo
+                            export HTTP_PROXY="$PROXY_URL"
+                            export HTTPS_PROXY="$PROXY_URL"
+                            export NO_PROXY="$NO_PROXY_LIST"
 
-                        export http_proxy="$PROXY_URL"
-                        export https_proxy="$PROXY_URL"
-                        export no_proxy="$NO_PROXY_LIST"
+                            export http_proxy="$PROXY_URL"
+                            export https_proxy="$PROXY_URL"
+                            export no_proxy="$NO_PROXY_LIST"
 
-                        echo "Autenticando no Harbor..."
+                            echo "Diretorio utilizado para o build:"
+                            pwd
 
-                        printf '%s\\n' "$HARBOR_PASSWORD" | docker login "$HARBOR_URL" --username "$HARBOR_USER" --password-stdin
+                            echo "Autenticando no Harbor..."
 
-                        echo "Construindo imagem da Triagem..."
+                            printf '%s\\n' "$HARBOR_PASSWORD" | docker login "$HARBOR_URL" --username "$HARBOR_USER" --password-stdin
 
-                        docker compose --progress=plain build --pull --build-arg HTTP_PROXY="$HTTP_PROXY" --build-arg HTTPS_PROXY="$HTTPS_PROXY" --build-arg NO_PROXY="$NO_PROXY" --build-arg http_proxy="$http_proxy" --build-arg https_proxy="$https_proxy" --build-arg no_proxy="$no_proxy" triagem
+                            echo "Construindo imagem da Triagem..."
 
-                        echo "Publicando imagem no Harbor..."
+                            docker compose --progress=plain build --pull --build-arg HTTP_PROXY="$HTTP_PROXY" --build-arg HTTPS_PROXY="$HTTPS_PROXY" --build-arg NO_PROXY="$NO_PROXY" --build-arg http_proxy="$http_proxy" --build-arg https_proxy="$https_proxy" --build-arg no_proxy="$no_proxy" triagem
 
-                        docker compose push triagem
+                            echo "Publicando imagem no Harbor..."
 
-                        echo "Imagem publicada: $HARBOR_URL/$HARBOR_PROJECT/$APP_NAME:$IMAGE_TAG"
-                    '''
+                            docker compose push triagem
+
+                            echo "Imagem publicada:"
+                            echo "$HARBOR_URL/$HARBOR_PROJECT/$APP_NAME:$IMAGE_TAG"
+                        '''
+                    }
                 }
             }
         }
@@ -147,9 +178,11 @@ pipeline {
                             ssh -i "$SSH_KEY" -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$KNOWN_HOSTS" "$SSH_USER@$PROD_HOST" "$@"
                         }
 
-                        echo "Validando acesso ao servidor de producao..."
+                        echo "Validando acesso SSH ao servidor de producao..."
 
                         ssh_prod 'hostname && docker version && docker compose version'
+
+                        echo "Iniciando deploy em producao..."
 
                         ssh_prod "sh -s -- '$PROD_PATH' '$IMAGE_TAG' '$PROD_PORT'" <<'REMOTE'
 set -eu
@@ -159,23 +192,27 @@ cd "$1"
 export IMAGE_TAG="$2"
 PROD_PORT="$3"
 
+echo "Diretorio de producao:"
+pwd
+
 # Validar arquivos e permissoes
 test -f docker-compose.yml
 test -f .env
 test -w .env
 test -w .
+
 grep -q '^IMAGE_TAG=' .env
 
 docker compose config --quiet
 
 test "$(docker compose config --images)" = "harbor.saude.mg.gov.br/rh/triagem:$IMAGE_TAG"
 
-# Baixar a imagem antes de recriar o container
+# Baixar imagem do Harbor
 echo "Baixando imagem da versao $IMAGE_TAG..."
 
 docker compose pull triagem
 
-# Atualizar a aplicacao
+# Atualizar container
 echo "Atualizando container da Triagem..."
 
 docker compose up -d --no-build --wait --wait-timeout 120 triagem
@@ -190,7 +227,7 @@ for tentativa in $(seq 1 12); do
     fi
 
     if [ "$tentativa" -eq 12 ]; then
-        echo 'Aplicacao nao respondeu corretamente. Verifique a producao.' >&2
+        echo "ERRO: Aplicacao nao respondeu corretamente." >&2
         exit 1
     fi
 
@@ -198,7 +235,7 @@ for tentativa in $(seq 1 12); do
 
 done
 
-# Registrar a tag somente apos as verificacoes
+# Registrar a versao implantada
 sed -i "s/^IMAGE_TAG=.*/IMAGE_TAG=$IMAGE_TAG/" .env
 
 chmod 600 .env
@@ -206,6 +243,8 @@ chmod 600 .env
 echo "Versao implantada:"
 
 grep '^IMAGE_TAG=' .env
+
+echo "Status do container:"
 
 docker compose ps triagem
 
@@ -228,7 +267,8 @@ REMOTE
         }
 
         failure {
-            echo 'Falha na esteira CI/CD da Triagem. Verifique o Console Output.'
+            echo 'Falha na esteira CI/CD da Triagem.'
+            echo 'Verifique o Console Output.'
             echo 'Se o deploy ja iniciou, confira o container em producao antes de repetir o build.'
         }
     }
