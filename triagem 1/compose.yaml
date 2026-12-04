@@ -1,0 +1,7 @@
+services:
+  app:
+    image: harbor.saude.mg.gov.br/nova-aplicacao/app:${IMAGE_TAG:-local}
+
+    build:
+      context: .
+      dockerfile: Dockerfile
