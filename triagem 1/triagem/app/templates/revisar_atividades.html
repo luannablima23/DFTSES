@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Revisar Atividades</title>
     <style>
+        :root {
+            --azul: #2d60d5;
+            --azul-escuro: #1e42a0;
+            --azul-claro: #edf3ff;
+            --verde: #7dc14d;
+            --verde-escuro: #69b03c;
+            --texto: #20324d;
+            --texto-suave: #5b6c87;
+            --texto-fraco: #7d8aa5;
+            --borda: #e1e8f4;
+            --fundo: #f5f8fc;
+            --vermelho: #df3030;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,8 +27,9 @@
 
         body {
             font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f8fc;
-            padding: 10px 14px;
+            background: var(--fundo);
+            color: var(--texto);
+            padding: 10px 14px 80px;
             min-height: 100vh;
         }
 
@@ -23,11 +38,24 @@
             margin: 0 auto;
         }
 
+        /* ---------- Cabeçalho ---------- */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--azul);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .back-link:hover { text-decoration: underline; }
+
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             flex-wrap: wrap;
             gap: 20px;
         }
@@ -38,145 +66,475 @@
             gap: 14px;
         }
 
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-
         .logo img {
             width: 64px;
             height: auto;
             max-width: 100%;
+            display: block;
         }
 
         .header h1 {
             font-size: 25px;
-            color: #20324d;
+            color: var(--texto);
             font-weight: 700;
         }
 
+        /* ---------- Botões ---------- */
         .button {
-            padding: 12px 24px;
-            border: none;
+            padding: 10px 16px;
+            border: 1px solid transparent;
             border-radius: 8px;
             cursor: pointer;
             font-size: 14px;
             font-weight: 600;
+            font-family: inherit;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: background 0.2s ease, border-color 0.2s ease;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .button.primary { background: var(--verde); color: #fff; }
+        .button.primary:hover { background: var(--verde-escuro); }
+
+        .button.blue { background: var(--azul); color: #fff; }
+        .button.blue:hover { background: var(--azul-escuro); }
+
+        .button.secondary { background: #e8edf5; color: #2b3a52; }
+        .button.secondary:hover { background: #d8e0ec; }
+
+        .button.danger {
+            border-color: #ffc4c4;
+            background: #fff;
+            color: var(--vermelho);
+        }
+        .button.danger:hover { background: #fff2f2; border-color: #ff9a9a; }
+
+        .button.danger-solid { background: var(--vermelho); color: #fff; }
+        .button.danger-solid:hover { background: #c22525; }
+        .button.danger-solid:disabled { background: #f0b4b4; cursor: not-allowed; }
+
+        /* ---------- Painéis ---------- */
+        .panel {
+            background: #fff;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(32, 50, 77, 0.05);
+            margin-bottom: 14px;
+        }
+
+        /* Barra da planilha */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 12px 16px;
+        }
+
+        .toolbar-upload {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex: 1 1 560px;
+        }
+
+        .toolbar-upload input[type="file"] {
+            flex: 1 1 260px;
+            min-width: 220px;
+            padding: 8px;
+            border: 1px dashed #c9d6ea;
+            border-radius: 8px;
+            background: #fafcff;
+            font: inherit;
+            font-size: 13px;
+        }
+
+        .toolbar-danger {
+            padding-left: 16px;
+            border-left: 1px solid var(--borda);
+        }
+
+        /* Filtros */
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+            gap: 12px;
+            align-items: end;
+            padding: 14px 16px;
+        }
+
+        .filter-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filter-field label,
+        .bulk-field label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--texto);
+        }
+
+        .filter-field input,
+        .bulk-field input,
+        .bulk-field textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #dbe4f2;
+            border-radius: 8px;
+            background: #fff;
+            color: #24364d;
+            font: inherit;
+            font-size: 14px;
+        }
+
+        .filter-field input:focus,
+        .bulk-field input:focus,
+        .bulk-field textarea:focus,
+        .editor-field input:focus,
+        .editor-field select:focus,
+        .editor-field textarea:focus {
+            outline: 2px solid rgba(45, 96, 213, 0.25);
+            border-color: var(--azul);
+        }
+
+        .filter-actions {
+            display: flex;
             gap: 8px;
         }
 
-        .button.primary {
-            background: #7dc14d;
-            color: white;
+        /* Permissão em massa (recolhível) */
+        .bulk-panel > summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            user-select: none;
         }
 
-        .button.primary:hover {
-            background: #69b03c;
+        .bulk-panel > summary::-webkit-details-marker { display: none; }
+
+        .bulk-panel > summary::after {
+            content: "▾";
+            margin-left: auto;
+            color: var(--texto-fraco);
+            transition: transform 0.2s ease;
         }
 
-        .button.secondary {
-            background: #e8e8e8;
-            color: #333;
+        .bulk-panel[open] > summary::after { transform: rotate(180deg); }
+
+        .bulk-panel > summary strong { font-size: 14px; }
+        .bulk-panel > summary small { color: var(--texto-fraco); font-size: 12px; }
+
+        .bulk-permissions {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 12px 16px;
+            padding: 4px 16px 16px;
+            border-top: 1px solid var(--borda);
+            padding-top: 14px;
         }
 
-        .button.secondary:hover {
-            background: #d5d5d5;
+        .bulk-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .bulk-field textarea {
+            min-height: 72px;
+            resize: vertical;
+        }
+
+        .bulk-field small {
+            color: #73839a;
+            font-size: 11px;
+            line-height: 1.35;
+        }
+
+        .bulk-permissions-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .bulk-permissions-actions button {
+            padding: 9px 12px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--azul);
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .bulk-permissions-actions button:hover { background: var(--azul-escuro); }
+
+        .bulk-permissions-actions button.secondary {
+            background: #e8eef8;
+            color: #24364d;
+        }
+
+        .bulk-permissions-actions button.secondary:hover { background: #d8e2f2; }
+
+        /* Barra de cards marcados (aparece ao marcar) */
+        .selection-bar {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px 10px 18px;
+            border-radius: 999px;
+            background: #16304d;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(22, 48, 77, 0.35);
+            font-size: 14px;
+        }
+
+        .selection-bar[hidden] { display: none; }
+
+        .selection-bar button {
+            border: 0;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .selection-bar .sel-primary { background: #fff; color: #16304d; }
+        .selection-bar .sel-link { background: transparent; color: #c6d4ec; }
+        .selection-bar .sel-link:hover { color: #fff; }
+
+        /* ---------- Lista de cards ---------- */
+        .list-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 4px 0 10px;
+            flex-wrap: wrap;
+        }
+
+        .list-count {
+            color: var(--texto-suave);
+            font-size: 14px;
+        }
+
+        .list-count strong { color: var(--texto); }
+
+        .view-toggle {
+            display: inline-flex;
+            padding: 3px;
+            border-radius: 9px;
+            background: #e6ecf5;
+        }
+
+        .view-toggle button {
+            border: 0;
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--texto-suave);
+            cursor: pointer;
+        }
+
+        .view-toggle button.active {
+            background: #fff;
+            color: var(--azul);
+            box-shadow: 0 1px 3px rgba(32, 50, 77, 0.12);
         }
 
         .activities-list {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-            align-items: stretch;
+            gap: 14px;
+            align-items: start;
         }
 
         .activity-card {
-            background: linear-gradient(145deg, #ffffff 0%, #f7faff 100%);
+            background: #fff;
             border-radius: 12px;
-            padding: 16px;
-            box-shadow: 0 8px 22px rgba(45, 96, 213, 0.08);
-            border: 1px solid #e5ebf7;
-            border-left: 5px solid #2d60d5;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            padding: 14px 16px 16px;
+            box-shadow: 0 4px 14px rgba(45, 96, 213, 0.06);
+            border: 1px solid var(--borda);
+            border-left: 4px solid var(--azul);
+            transition: box-shadow 0.2s ease;
+            min-width: 0;
         }
 
         .activity-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 16px 36px rgba(45, 96, 213, 0.18);
+            box-shadow: 0 10px 26px rgba(45, 96, 213, 0.13);
         }
 
-        .activity-header {
+        .activity-card.card-highlighted,
+        .activity-card.activity-card-focused {
+            border-left-color: #ffb000;
+            box-shadow: 0 0 0 3px rgba(255, 176, 0, 0.2), 0 10px 26px rgba(45, 96, 213, 0.13);
+        }
+
+        .activity-card.is-selected {
+            background: #f6f9ff;
+            border-color: #b9cdf3;
+            border-left-color: var(--azul);
+        }
+
+        .card-top {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 14px;
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
-        .activity-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #16304d;
-            margin-bottom: 6px;
+        .card-ident {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            min-width: 0;
         }
 
-        .activity-setor {
+        .card-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            background: var(--azul-claro);
+            color: var(--azul);
             font-size: 12px;
-            color: #5b6c87;
-            text-transform: uppercase;
             font-weight: 700;
-            letter-spacing: 0.08em;
+            cursor: default;
         }
 
-        .activity-timestamp {
+        label.card-number { cursor: pointer; }
+
+        .card-selector {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--azul);
+            cursor: pointer;
+        }
+
+        .card-id {
             font-size: 12px;
-            color: #7d8aa5;
+            color: var(--texto-fraco);
         }
 
         .activity-badge {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            padding: 6px 10px;
+            padding: 3px 8px;
             border-radius: 999px;
-            background: #edf3ff;
-            color: #2d60d5;
-            font-size: 12px;
+            background: #f1f4f9;
+            color: var(--texto-suave);
+            font-size: 10px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             white-space: nowrap;
         }
 
-        .activity-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
+        .card-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
         }
 
-        .activity-card > .activity-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+        .card-actions form { display: flex; }
+
+        .icon-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 10px;
+            border: 1px solid var(--borda);
+            border-radius: 7px;
+            background: #fff;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .icon-button.edit { color: var(--azul); }
+        .icon-button.edit:hover,
+        .icon-button.edit.active { background: var(--azul-claro); border-color: #c4d5f6; }
+
+        .icon-button.delete { color: #c43c3c; }
+        .icon-button.delete:hover { background: #fff1f1; border-color: #ffc9c9; }
+
+        .activity-header { margin-bottom: 12px; }
+
+        .activity-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #16304d;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        .activity-setor {
+            font-size: 11px;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            line-height: 1.45;
+        }
+
+        .activity-timestamp {
+            font-size: 12px;
+            color: var(--texto-fraco);
+            margin-top: 2px;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
         }
 
         .activity-field {
-            background: #fff;
-            border: 1px solid #e7edf8;
+            background: #f8fafd;
+            border: 1px solid #edf1f8;
             border-radius: 8px;
-            padding: 10px;
+            padding: 8px 10px;
+            min-width: 0;
         }
+
+        .activity-field.wide { grid-column: 1 / -1; }
 
         .activity-field-label {
             display: block;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #2d60d5;
-            margin-bottom: 6px;
+            letter-spacing: 0.07em;
+            color: var(--azul);
+            margin-bottom: 3px;
         }
 
         .activity-field-value {
@@ -186,93 +544,48 @@
             word-break: break-word;
         }
 
-        .activity-detail {
-            margin-bottom: 16px;
-            display: none;
-        }
-
-        .activity-detail.show {
-            display: block;
-        }
-
-        .activity-detail-label {
+        .activity-field.highlight .activity-field-value {
             font-weight: 700;
-            color: #333;
-            font-size: 12px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-            color: #2d60d5;
+            font-variant-numeric: tabular-nums;
         }
 
-        .activity-detail-value {
-            color: #555;
-            font-size: 14px;
-            line-height: 1.5;
-            word-wrap: break-word;
-        }
-
-        .activity-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid #eee;
-        }
-
-        .upload-form {
-            padding: 12px 16px;
-            border: 1px solid #e4eaf3;
-            border-radius: 10px;
-            background: white;
-            box-shadow: 0 6px 18px rgba(32, 50, 77, 0.06);
-        }
-
-        .upload-form input[type="file"] {
-            flex: 1 1 280px;
-            min-width: 220px;
-        }
-
-        .upload-form .button {
-            padding: 10px 16px;
-            white-space: nowrap;
-        }
-
-        .button.danger {
-            border: 1px solid #ff9a9a;
-            background: #fff7f7;
-            color: #df3030;
-        }
-
-        .action-button.edit {
-            background: #2d60d5;
-            color: white;
-        }
-
-        .action-button.edit:hover {
-            background: #1e42a0;
-        }
-
-        .action-button.save {
-            background: #1f9d63;
-            color: white;
-        }
-
-        .action-button.save:hover {
-            background: #16814f;
-        }
-
-        .activity-editor {
-            display: none;
-            margin-top: 14px;
-            padding: 14px;
-            border: 1px dashed #dbe8ff;
-            border-radius: 14px;
+        /* Campos extras da planilha */
+        .extra-fields {
+            margin-top: 10px;
+            border: 1px solid #dbe8ff;
+            border-radius: 8px;
             background: #f7faff;
         }
 
-        .activity-editor.show {
-            display: block;
+        .extra-fields > summary {
+            cursor: pointer;
+            padding: 8px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--azul);
         }
+
+        .extra-fields > .activity-grid { padding: 0 10px 10px; }
+        .extra-fields .activity-field { background: #fff; }
+
+        /* Lista compacta (uma atividade por linha) */
+        .activities-list.view-list { grid-template-columns: 1fr; gap: 10px; }
+        .activities-list.view-list .activity-card { padding: 12px 16px; }
+        .activities-list.view-list .activity-grid {
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        }
+
+        /* ---------- Editor ---------- */
+        .activity-editor {
+            display: none;
+            margin-top: 12px;
+            padding: 14px;
+            border: 1px dashed #c9dafc;
+            border-radius: 12px;
+            background: #f7faff;
+        }
+
+        .activity-editor.show { display: block; }
 
         .editor-grid {
             display: grid;
@@ -290,7 +603,7 @@
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #2d60d5;
+            color: var(--azul);
             font-weight: 700;
         }
 
@@ -302,18 +615,18 @@
             border: 1px solid #dbe4f2;
             border-radius: 8px;
             font: inherit;
-            background: white;
+            background: #fff;
             color: #24364d;
         }
 
-        .frequency-input-wrapper {
-            position: relative;
-        }
+        .editor-field input[readonly] { background: #eef2f8; color: #4a5a72; }
+
+        .editor-field small { color: #73839a; font-size: 11px; }
+
+        .frequency-input-wrapper { position: relative; }
 
         .frequency-input-wrapper input,
-        .frequency-input-wrapper select {
-            padding-left: 44px;
-        }
+        .frequency-input-wrapper select { padding-left: 44px; }
 
         .frequency-input-icon {
             position: absolute;
@@ -330,12 +643,7 @@
             pointer-events: none;
         }
 
-        .frequency-input-icon svg {
-            width: 20px;
-            height: 20px;
-            display: block;
-        }
-
+        .frequency-input-icon svg,
         .time-input-icon svg {
             width: 20px;
             height: 20px;
@@ -353,59 +661,56 @@
             flex-wrap: wrap;
         }
 
-        .authorized-users-tools input {
-            flex: 1 1 220px;
-        }
+        .authorized-users-tools input { flex: 1 1 220px; }
 
         .authorized-users-tools button {
             padding: 8px 10px;
             border: 1px solid #dbe4f2;
             border-radius: 8px;
-            background: white;
-            color: #2d60d5;
+            background: #fff;
+            color: var(--azul);
             cursor: pointer;
+            font: inherit;
+            font-size: 13px;
             font-weight: 600;
         }
 
         .editor-actions {
             display: flex;
+            justify-content: flex-end;
             gap: 10px;
             margin-top: 12px;
         }
 
         .action-button {
-            flex: 1;
-            padding: 10px;
+            padding: 10px 16px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
+            font: inherit;
             font-weight: 600;
-            font-size: 12px;
-            text-decoration: none;
+            font-size: 13px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            transition: all 0.2s ease;
+            transition: background 0.2s ease;
         }
 
-        .action-button.view {
-            background: #2d60d5;
-            color: white;
+        .action-button.edit { background: var(--azul); color: #fff; }
+        .action-button.edit:hover { background: var(--azul-escuro); }
+        .action-button.secondary { background: #e8edf5; color: #2b3a52; }
+        .action-button.secondary:hover { background: #d8e0ec; }
+
+        /* ---------- Rodapé, vazio, mensagens ---------- */
+        .footer-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
         }
 
-        .action-button.view:hover {
-            background: #1e42a0;
-        }
-
-        .action-button.delete {
-            background: #f5f5f5;
-            color: #d9534f;
-        }
-
-        .action-button.delete:hover {
-            background: #ffe6e6;
-        }
+        .footer-actions .button { flex: 1 1 220px; padding: 12px 24px; }
 
         .empty-state {
             text-align: center;
@@ -413,163 +718,68 @@
             color: #666;
         }
 
-        .empty-state-icon {
-            font-size: 48px;
-            margin-bottom: 16px;
-        }
+        .empty-state-icon { font-size: 48px; margin-bottom: 16px; }
 
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: #2d60d5;
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-
-        .back-link:hover {
-            text-decoration: underline;
-        }
         .flash-messages {
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             display: flex;
             flex-direction: column;
             gap: 10px;
         }
-        .flash-message {
-            padding: 10px 14px;
-            border-radius: 10px;
-            font-weight: 600;
-        }
-        .flash-success {
-            background: #edf8ee;
-            color: #1f6f39;
-            border: 1px solid #c7ebcf;
-        }
-        .flash-error {
-            background: #fff5e8;
-            color: #9a6400;
-            border: 1px solid #ffe1b7;
-        }
-        .bulk-permissions {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 10px;
-            margin-bottom: 10px;
-            padding: 12px 14px;
-            background: #ffffff;
-            border: 1px solid #dbe4f2;
-            border-radius: 12px;
-        }
 
-        .bulk-permissions > strong,
-        .bulk-permissions > .bulk-permissions-actions {
-            grid-column: 1 / -1;
-        }
+        .flash-message { padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+        .flash-success { background: #edf8ee; color: #1f6f39; border: 1px solid #c7ebcf; }
+        .flash-error { background: #fff5e8; color: #9a6400; border: 1px solid #ffe1b7; }
 
-        .bulk-permissions > label:nth-of-type(1),
-        .bulk-permissions > textarea,
-        .bulk-permissions > small:nth-of-type(1) {
-            grid-column: 1;
-        }
-
-        .bulk-permissions > label:nth-of-type(2),
-        .bulk-permissions > input,
-        .bulk-permissions > small:nth-of-type(2) {
-            grid-column: 2;
-        }
-
-        .bulk-permissions strong {
-            color: #20324d;
-            font-size: 14px;
-        }
-
-        .bulk-permissions label {
-            margin-bottom: -4px;
-            color: #20324d;
-            font-size: 11px;
-        }
-
-        .bulk-permissions small {
-            color: #73839a;
-            font-size: 10px;
-            line-height: 1.35;
-        }
-        .bulk-permissions textarea {
-            width: 100%;
-            min-height: 72px;
-            padding: 8px;
-            border: 1px solid #dbe4f2;
-            border-radius: 8px;
-            resize: vertical;
-            font: inherit;
-        }
-        .bulk-permissions input[type="text"] {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #dbe4f2;
-            border-radius: 8px;
-            font: inherit;
-        }
-        .bulk-permissions-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .bulk-permissions-actions button {
-            padding: 8px 12px;
-            font-size: 11px;
-        }
-        .bulk-permissions-actions button {
-            padding: 10px 12px;
+        /* Confirmação de "apagar todos" */
+        .confirm-dialog {
+            margin: auto;
             border: 0;
+            border-radius: 14px;
+            padding: 22px;
+            width: min(440px, calc(100% - 32px));
+            box-shadow: 0 24px 60px rgba(22, 48, 77, 0.3);
+            color: var(--texto);
+        }
+
+        .confirm-dialog::backdrop { background: rgba(22, 48, 77, 0.45); }
+        .confirm-dialog h2 { font-size: 18px; margin-bottom: 8px; color: var(--vermelho); }
+        .confirm-dialog p { font-size: 14px; color: var(--texto-suave); margin-bottom: 14px; line-height: 1.45; }
+        .confirm-dialog label { display: block; font-size: 13px; margin-bottom: 6px; }
+
+        .confirm-dialog input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dbe4f2;
             border-radius: 8px;
-            background: #2d60d5;
-            color: white;
-            cursor: pointer;
-            font-weight: 600;
+            font: inherit;
+            margin-bottom: 16px;
         }
-        .bulk-permissions-actions button.secondary {
-            background: #e8eef8;
-            color: #24364d;
-        }
-        .card-number {
-            display: inline-flex;
-            margin-bottom: 10px;
-            padding: 5px 9px;
-            border-radius: 6px;
-            background: #edf3ff;
-            color: #2d60d5;
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .activity-card.card-highlighted {
-            border-left-color: #ffb000;
-            box-shadow: 0 0 0 3px rgba(255, 176, 0, 0.18), 0 16px 36px rgba(45, 96, 213, 0.18);
-        }
-        .card-selector {
-            margin-right: 8px;
-            accent-color: #2d60d5;
+
+        .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+        /* ---------- Responsivo ---------- */
+        @media (max-width: 980px) {
+            .activities-list { grid-template-columns: 1fr; }
+            .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .filter-actions { grid-column: 1 / -1; }
         }
 
         @media (max-width: 760px) {
-            body { padding: 16px; }
-            .activities-list { grid-template-columns: 1fr; }
+            body { padding: 12px 12px 90px; }
             .header h1 { font-size: 22px; }
-            .bulk-permissions { grid-template-columns: 1fr 1fr; }
+            .toolbar-danger { padding-left: 0; border-left: 0; }
+            .filters { grid-template-columns: 1fr; }
+            .bulk-permissions { grid-template-columns: 1fr; }
+            .activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .view-toggle { display: none; }
         }
 
         @media (max-width: 480px) {
-            .activity-card > .activity-grid { grid-template-columns: 1fr; }
-            .bulk-permissions { grid-template-columns: 1fr; }
-            .bulk-permissions > label,
-            .bulk-permissions > textarea,
-            .bulk-permissions > input,
-            .bulk-permissions > small { grid-column: 1; }
             .header-left { align-items: flex-start; }
             .logo img { width: 52px; }
+            .icon-button span { display: none; }
+            .selection-bar { width: calc(100% - 24px); justify-content: space-between; border-radius: 14px; }
         }
     </style>
 </head>
@@ -596,51 +806,90 @@
             {% endif %}
         {% endwith %}
 
-        <form class="upload-form" method="post" enctype="multipart/form-data" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px;">
-            <input type="file" name="planilha" accept=".xlsx,.xls" required style="padding:10px; border:1px solid #ddd; border-radius:8px; background:white;">
-            <button type="submit" class="button primary">Carregar planilha</button>
-            <button type="button" class="button secondary" onclick="window.location.href='/revisar_atividades'">Mostrar cadastrados</button>
-            <button type="button" class="button danger" onclick="if (confirm('{{ 'Deseja realmente apagar todos os cards cadastrados? Essa ação não pode ser desfeita.' if user_perfil == 'admin' else 'Deseja realmente apagar todos os seus cards? Essa ação não pode ser desfeita.' }}')) { document.getElementById('excluir-todas-form').submit(); }">🗑️ {{ 'Apagar todos os cards' if user_perfil == 'admin' else 'Apagar meus cards' }}</button>
-        </form>
+        <!-- Planilha + ação perigosa separada -->
+        <section class="panel toolbar">
+            <form class="toolbar-upload" method="post" enctype="multipart/form-data">
+                <input type="file" name="planilha" accept=".xlsx,.xls" required>
+                <button type="submit" class="button primary">Carregar planilha</button>
+                <button type="button" class="button secondary" onclick="window.location.href='/revisar_atividades'">Mostrar cadastrados</button>
+            </form>
+            <div class="toolbar-danger">
+                <button type="button" class="button danger" id="open-delete-all">🗑️ {{ 'Apagar todos os cards' if user_perfil == 'admin' else 'Apagar meus cards' }}</button>
+            </div>
+        </section>
 
-        <form method="get" class="upload-form" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px;">
-            <label for="usuario_filtro" style="font-weight:700; color:#20324d;">Filtrar por criador:</label>
-            <input type="search" name="usuario_filtro" id="usuario_filtro" list="usuarios-criadores" value="{{ filtro_usuario }}" placeholder="Digite o nome ou usuário" style="padding:10px 12px; border:1px solid #dbe4f2; border-radius:8px; min-width:220px; background:white; color:#24364d;">
-            <label for="card_filtro" style="font-weight:700; color:#20324d;">Filtrar por número do card:</label>
-            <input type="search" name="card_filtro" id="card_filtro" value="{{ card_filtro }}" placeholder="Ex.: 1, 12 ou Card 12" style="padding:10px 12px; border:1px solid #dbe4f2; border-radius:8px; min-width:180px; background:white; color:#24364d;">
-            <label for="palavra_filtro" style="font-weight:700; color:#20324d;">Palavra na atividade:</label>
-            <input type="search" name="palavra_filtro" id="palavra_filtro" value="{{ palavra_filtro }}" placeholder="Ex.: reunião, cadastro, triagem" style="padding:10px 12px; border:1px solid #dbe4f2; border-radius:8px; min-width:220px; background:white; color:#24364d;">
+        <!-- Filtros -->
+        <form method="get" class="panel filters">
+            <div class="filter-field">
+                <label for="usuario_filtro">Criador</label>
+                <input type="search" name="usuario_filtro" id="usuario_filtro" list="usuarios-criadores" value="{{ filtro_usuario }}" placeholder="Nome ou usuário">
+            </div>
+            <div class="filter-field">
+                <label for="card_filtro">Número do card</label>
+                <input type="search" name="card_filtro" id="card_filtro" value="{{ card_filtro }}" placeholder="Ex.: 1, 12 ou Card 12">
+            </div>
+            <div class="filter-field">
+                <label for="palavra_filtro">Palavra na atividade</label>
+                <input type="search" name="palavra_filtro" id="palavra_filtro" value="{{ palavra_filtro }}" placeholder="Ex.: reunião, cadastro, triagem">
+            </div>
             <datalist id="usuarios-criadores">
                 {% for usuario in usuarios %}
                 <option value="{{ usuario }}">
                 {% endfor %}
             </datalist>
-            <button type="submit" class="button secondary">Filtrar</button>
-            {% if filtro_usuario or palavra_filtro or card_filtro %}
-            <a href="{{ url_for('revisar_atividades') }}" class="button secondary">Limpar</a>
-            {% endif %}
+            <div class="filter-actions">
+                <button type="submit" class="button blue">Filtrar</button>
+                {% if filtro_usuario or palavra_filtro or card_filtro %}
+                <a href="{{ url_for('revisar_atividades') }}" class="button secondary">Limpar</a>
+                {% endif %}
+            </div>
         </form>
         <form id="excluir-todas-form" method="post" action="{{ url_for('excluir_todas_atividades') }}" style="display:none;"></form>
 
+        <!-- Permissão em massa (recolhida por padrão) -->
         {% if user_perfil == 'admin' and atividades %}
-        <form class="bulk-permissions" method="post" action="{{ url_for('autorizar_atividades') }}" id="bulk-permissions-form">
-            <strong>Permissão em massa</strong>
-            <label for="bulk-allowed-users">Usuários autorizados</label>
-            <textarea id="bulk-allowed-users" name="allowed_users" placeholder="Digite os usuários separados por vírgula ou uma linha por usuário"></textarea>
-            <small>Exemplo: admin.teste@exemplo.com, usuario.teste@exemplo.com. Depois escolha os cards abaixo ou aplique em todos.</small>
-            <label for="card-numbers">Números dos cards</label>
-            <input id="card-numbers" type="text" placeholder="Exemplo: 1, 3, 5-8">
-            <small>Informe os cards que receberão a permissão. Deixe vazio para usar as caixas marcadas.</small>
-            <div class="bulk-permissions-actions">
-                <button type="submit" name="scope" value="selected">Aplicar aos cards marcados</button>
-                <button type="submit" name="scope" value="all">Aplicar a todos os cards</button>
-                <button type="button" class="secondary" id="select-all-cards">Marcar todos os cards</button>
-            </div>
-        </form>
+        <details class="panel bulk-panel" id="bulk-panel">
+            <summary>
+                <strong>🔑 Permissão em massa</strong>
+                <small>Dar acesso a vários cards de uma vez</small>
+            </summary>
+            <form class="bulk-permissions" method="post" action="{{ url_for('autorizar_atividades') }}" id="bulk-permissions-form">
+                <div class="bulk-field">
+                    <label for="bulk-allowed-users">Usuários autorizados</label>
+                    <textarea id="bulk-allowed-users" name="allowed_users" placeholder="Separe por vírgula ou um usuário por linha"></textarea>
+                    <small>Exemplo: admin.teste@exemplo.com, usuario.teste@exemplo.com</small>
+                </div>
+                <div class="bulk-field">
+                    <label for="card-numbers">Números dos cards</label>
+                    <input id="card-numbers" type="text" placeholder="Exemplo: 1, 3, 5-8">
+                    <small>Os cards informados aqui são marcados automaticamente. Deixe vazio para usar as caixas marcadas nos cards.</small>
+                </div>
+                <div class="bulk-permissions-actions">
+                    <button type="submit" name="scope" value="selected">Aplicar aos cards marcados</button>
+                    <button type="submit" name="scope" value="all">Aplicar a todos os cards</button>
+                    <button type="button" class="secondary" id="select-all-cards">Marcar todos</button>
+                    <button type="button" class="secondary" id="unselect-all-cards">Desmarcar todos</button>
+                </div>
+            </form>
+        </details>
+
+        <div class="selection-bar" id="selection-bar" hidden>
+            <span><strong id="selection-count">0</strong> <span id="selection-label">card marcado</span></span>
+            <button type="button" class="sel-primary" id="selection-open-bulk">🔑 Dar permissão</button>
+            <button type="button" class="sel-link" id="selection-clear">Desmarcar</button>
+        </div>
         {% endif %}
 
         {% if atividades %}
-        <div class="activities-list">
+        <div class="list-toolbar">
+            <div class="list-count"><strong>{{ atividades|length }}</strong> {{ 'card' if atividades|length == 1 else 'cards' }}</div>
+            <div class="view-toggle" role="group" aria-label="Modo de exibição">
+                <button type="button" data-view="cards" class="active">▦ Cards</button>
+                <button type="button" data-view="list">☰ Lista</button>
+            </div>
+        </div>
+
+        <div class="activities-list" id="activities-list">
             {% for atividade in atividades %}
             {% set is_mapping = atividade is mapping %}
             {% set produto = atividade.get('produto') if is_mapping else atividade[2] %}
@@ -658,18 +907,30 @@
             {% set atividade_id = atividade.get('id') if is_mapping else atividade[0] %}
             {% set card_number = atividade.get('card_number', loop.index) if is_mapping else loop.index %}
             <article class="activity-card{% if card_filtro and (card_filtro|lower|replace('card ', '')|replace('card', '')|trim == (card_number|string)|trim) %} card-highlighted{% endif %}" id="atividade-{{ atividade_id }}">
-                {% if user_perfil == 'admin' and atividade_id is not none %}
-                <label class="card-number"><input class="card-selector" type="checkbox" name="atividade_ids" value="{{ atividade_id }}" data-card-number="{{ card_number }}" form="bulk-permissions-form">Card {{ card_number }}</label>
-                {% else %}
-                <span class="card-number">Card {{ card_number }}</span>
-                {% endif %}
-                <header class="activity-header">
-                    <div>
-                        <div class="activity-title" data-display-target="produto">{{ produto or 'Produto não informado' }}</div>
-                        <div class="activity-setor" data-display-target="setor_nome">{{ setor or 'Setor não informado' }}</div>
-                        <div class="activity-timestamp">{{ timestamp or 'Data não registrada' }}</div>
+                <div class="card-top">
+                    <div class="card-ident">
+                        {% if user_perfil == 'admin' and atividade_id is not none %}
+                        <label class="card-number"><input class="card-selector" type="checkbox" name="atividade_ids" value="{{ atividade_id }}" data-card-number="{{ card_number }}" form="bulk-permissions-form">Card {{ card_number }}</label>
+                        {% else %}
+                        <span class="card-number">Card {{ card_number }}</span>
+                        {% endif %}
+                        {% if atividade_id is not none %}<span class="card-id">ID {{ atividade_id }}</span>{% endif %}
+                        <span class="activity-badge">{{ 'Planilha' if is_mapping else 'Cadastro' }}</span>
                     </div>
-                    <span class="activity-badge">{{ 'Planilha' if is_mapping else 'Cadastro' }}</span>
+                    <div class="card-actions">
+                        <button type="button" class="icon-button edit" data-action="edit" title="Editar">✏️ <span>Editar</span></button>
+                        {% if atividade_id is not none %}
+                        <form method="post" action="{{ url_for('excluir_atividade', atividade_id=atividade_id) }}" onsubmit="return confirm('Deseja realmente excluir esta atividade?');">
+                            <button type="submit" class="icon-button delete" title="Excluir">🗑️ <span>Excluir</span></button>
+                        </form>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <header class="activity-header">
+                    <div class="activity-title" data-display-target="produto">{{ produto or 'Produto não informado' }}</div>
+                    <div class="activity-setor" data-display-target="setor_nome">{{ setor or 'Setor não informado' }}</div>
+                    <div class="activity-timestamp">{{ timestamp or 'Data não registrada' }}</div>
                 </header>
 
                 <section class="activity-grid">
@@ -686,47 +947,37 @@
                     <div class="activity-field"><span class="activity-field-label">Frequência</span><div class="activity-field-value" data-display-target="frequencia">{{ frequencia }}</div></div>
                     {% endif %}
                     {% if carga_mes %}
-                    <div class="activity-field"><span class="activity-field-label">Carga/Mês</span><div class="activity-field-value" data-display-target="cargaMes">{{ carga_mes }}</div></div>
+                    <div class="activity-field highlight"><span class="activity-field-label">Carga/Mês</span><div class="activity-field-value" data-display-target="cargaMes">{{ carga_mes }}</div></div>
                     {% endif %}
                     {% if carga_ano %}
-                    <div class="activity-field"><span class="activity-field-label">Carga/Ano</span><div class="activity-field-value" data-display-target="cargaAno">{{ carga_ano }}</div></div>
-                    {% endif %}
-                    <div class="activity-field"><span class="activity-field-label">Atividades</span><div class="activity-field-value" data-display-target="atividades">{{ atividades_text or '—' }}</div></div>
-                    {% if comentarios %}
-                    <div class="activity-field"><span class="activity-field-label">Comentários</span><div class="activity-field-value" data-display-target="comentarios">{{ comentarios }}</div></div>
+                    <div class="activity-field highlight"><span class="activity-field-label">Carga/Ano</span><div class="activity-field-value" data-display-target="cargaAno">{{ carga_ano }}</div></div>
                     {% endif %}
                     {% if usuario %}
                     <div class="activity-field"><span class="activity-field-label">Usuário</span><div class="activity-field-value" data-display-target="usuario_id">{{ usuario }}</div></div>
                     {% endif %}
+                    <div class="activity-field wide"><span class="activity-field-label">Atividades</span><div class="activity-field-value" data-display-target="atividades">{{ atividades_text or '—' }}</div></div>
+                    {% if comentarios %}
+                    <div class="activity-field wide"><span class="activity-field-label">Comentários</span><div class="activity-field-value" data-display-target="comentarios">{{ comentarios }}</div></div>
+                    {% endif %}
                     {% if atividade.allowed_users %}
-                    <div class="activity-field"><span class="activity-field-label">Usuários autorizados</span><div class="activity-field-value">{{ atividade.allowed_users }}</div></div>
+                    <div class="activity-field wide"><span class="activity-field-label">Usuários autorizados</span><div class="activity-field-value">{{ atividade.allowed_users }}</div></div>
                     {% endif %}
                 </section>
 
                 {% set campos_extra = atividade.get('campos_planilha', atividade.get('extra_fields', {})) if is_mapping else {} %}
                 {% if campos_extra %}
-                <section class="activity-grid" style="margin-top: 10px;">
-                    <div class="activity-field" style="grid-column: 1 / -1; background: #f7faff; border-color: #dbe8ff;">
-                        <span class="activity-field-label">Campos da planilha</span>
-                        <div class="activity-field-value">Todos os valores originais da linha carregada aparecem aqui.</div>
+                <details class="extra-fields">
+                    <summary>Campos originais da planilha ({{ campos_extra|length }})</summary>
+                    <div class="activity-grid">
+                        {% for key, value in campos_extra.items() %}
+                        <div class="activity-field">
+                            <span class="activity-field-label">{{ key|replace('_', ' ')|title }}</span>
+                            <div class="activity-field-value">{{ value }}</div>
+                        </div>
+                        {% endfor %}
                     </div>
-                    {% for key, value in campos_extra.items() %}
-                    <div class="activity-field">
-                        <span class="activity-field-label">{{ key|replace('_', ' ')|title }}</span>
-                        <div class="activity-field-value">{{ value }}</div>
-                    </div>
-                    {% endfor %}
-                </section>
+                </details>
                 {% endif %}
-
-                <div class="activity-actions">
-                    <button type="button" class="action-button edit" data-action="edit">✏️ Editar</button>
-                    {% if atividade_id is not none %}
-                    <form method="post" action="{{ url_for('excluir_atividade', atividade_id=atividade_id) }}" style="flex: 1; display: flex;" onsubmit="return confirm('Deseja realmente excluir esta atividade?');">
-                        <button type="submit" class="action-button delete">🗑️ Excluir</button>
-                    </form>
-                    {% endif %}
-                </div>
 
                 <form class="activity-editor" data-editor-form method="post" onsubmit="calcularCargas(this); return true;" action="{{ url_for('salvar_atividade', atividade_id=atividade_id) }}">
                     <input type="hidden" name="atividade_id" value="{{ atividade_id or '' }}">
@@ -775,11 +1026,11 @@
         <div class="review-action-row" style="display:flex; justify-content:flex-end; margin-top:18px; margin-bottom:8px;">
             <button type="button" class="button primary" data-action="save-outside">💾 Salvar</button>
         </div>
-        <div style="display: flex; gap: 12px; margin-top: 24px;">
-            <a href="/setor" class="button primary" style="flex: 1;">+ Cadastrar Atividade</a>
-            <a href="/menu" class="button secondary" style="flex: 1;">← Voltar ao Menu</a>
+        <div class="footer-actions">
+            <a href="/setor" class="button primary">+ Cadastrar Atividade</a>
+            <a href="/menu" class="button secondary">← Voltar ao Menu</a>
         </div>
-                {% else %}
+        {% else %}
         <div class="empty-state">
             <div class="empty-state-icon">📋</div>
             <h2>Nenhuma atividade cadastrada</h2>
@@ -789,12 +1040,24 @@
         {% endif %}
     </div>
 
+    <!-- Confirmação reforçada para apagar todos os cards -->
+    <dialog class="confirm-dialog" id="delete-all-dialog">
+        <h2>🗑️ {{ 'Apagar todos os cards' if user_perfil == 'admin' else 'Apagar meus cards' }}</h2>
+        <p>{{ 'Todos os cards cadastrados serão apagados.' if user_perfil == 'admin' else 'Todos os seus cards serão apagados.' }} Essa ação não pode ser desfeita.</p>
+        <label for="delete-all-confirm">Para confirmar, digite <strong>APAGAR</strong></label>
+        <input id="delete-all-confirm" type="text" autocomplete="off">
+        <div class="dialog-actions">
+            <button type="button" class="button secondary" id="cancel-delete-all">Cancelar</button>
+            <button type="button" class="button danger-solid" id="confirm-delete-all" disabled>Apagar</button>
+        </div>
+    </dialog>
+
     <script>
         function normalizarTexto(texto) {
             return String(texto || '')
                 .toLowerCase()
                 .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '');
+                .replace(/[̀-ͯ]/g, '');
         }
 
         function substituirInputPorSelect(input, opcoes) {
@@ -926,6 +1189,8 @@
             });
 
             form.classList.remove('show');
+            const editButton = card.querySelector('[data-action="edit"]');
+            if (editButton) editButton.classList.remove('active');
         }
 
         const volumeSuggestions = document.createElement('datalist');
@@ -944,7 +1209,7 @@
             const cancelButton = form.querySelector('[data-editor-cancel]');
             const saveButton = form.querySelector('[data-editor-save]');
 
-            const executorSelect = substituirInputPorSelect(
+            substituirInputPorSelect(
                 form.querySelector('input[name="executor"]'),
                 [
                     { value: 'Ensino Médio', label: 'Ensino Médio' },
@@ -1014,8 +1279,11 @@
 
             if (openButton) {
                 openButton.addEventListener('click', function () {
-                    atualizarCampos();
-                    form.classList.add('show');
+                    const abrir = !form.classList.contains('show');
+                    if (abrir) atualizarCampos();
+                    form.classList.toggle('show', abrir);
+                    openButton.classList.toggle('active', abrir);
+                    if (abrir) form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 });
             }
 
@@ -1029,6 +1297,7 @@
             if (cancelButton) {
                 cancelButton.addEventListener('click', function () {
                     form.classList.remove('show');
+                    if (openButton) openButton.classList.remove('active');
                 });
             }
 
@@ -1046,12 +1315,51 @@
             }
         });
 
+        /* ---------- Seleção de cards + barra flutuante ---------- */
+        const cardSelectors = document.querySelectorAll('.card-selector');
+        const selectionBar = document.getElementById('selection-bar');
+        const selectionCount = document.getElementById('selection-count');
+        const selectionLabel = document.getElementById('selection-label');
+        const bulkPanel = document.getElementById('bulk-panel');
+
+        function atualizarSelecao() {
+            let total = 0;
+            cardSelectors.forEach(function (checkbox) {
+                const card = checkbox.closest('.activity-card');
+                if (card) card.classList.toggle('is-selected', checkbox.checked);
+                if (checkbox.checked) total += 1;
+            });
+            if (!selectionBar) return;
+            selectionBar.hidden = total === 0;
+            selectionCount.textContent = total;
+            selectionLabel.textContent = total === 1 ? 'card marcado' : 'cards marcados';
+        }
+
+        function marcarTodos(valor) {
+            cardSelectors.forEach(function (checkbox) { checkbox.checked = valor; });
+            atualizarSelecao();
+        }
+
+        cardSelectors.forEach(function (checkbox) {
+            checkbox.addEventListener('change', atualizarSelecao);
+        });
+
         const selectAllCardsButton = document.getElementById('select-all-cards');
-        if (selectAllCardsButton) {
-            selectAllCardsButton.addEventListener('click', function () {
-                document.querySelectorAll('.card-selector').forEach(function (checkbox) {
-                    checkbox.checked = true;
-                });
+        if (selectAllCardsButton) selectAllCardsButton.addEventListener('click', function () { marcarTodos(true); });
+
+        const unselectAllCardsButton = document.getElementById('unselect-all-cards');
+        if (unselectAllCardsButton) unselectAllCardsButton.addEventListener('click', function () { marcarTodos(false); });
+
+        const selectionClear = document.getElementById('selection-clear');
+        if (selectionClear) selectionClear.addEventListener('click', function () { marcarTodos(false); });
+
+        const selectionOpenBulk = document.getElementById('selection-open-bulk');
+        if (selectionOpenBulk && bulkPanel) {
+            selectionOpenBulk.addEventListener('click', function () {
+                bulkPanel.open = true;
+                bulkPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                const usersField = document.getElementById('bulk-allowed-users');
+                if (usersField) setTimeout(function () { usersField.focus({ preventScroll: true }); }, 300);
             });
         }
 
@@ -1071,13 +1379,75 @@
                         requestedNumbers.add(Number(part.trim()));
                     }
                 });
-                document.querySelectorAll('.card-selector').forEach(function (checkbox) {
+                cardSelectors.forEach(function (checkbox) {
                     checkbox.checked = requestedNumbers.has(Number(checkbox.dataset.cardNumber));
                 });
+                atualizarSelecao();
+            });
+        }
+
+        /* ---------- Cards x Lista ---------- */
+        const activitiesList = document.getElementById('activities-list');
+        const viewButtons = document.querySelectorAll('[data-view]');
+
+        function aplicarModo(modo) {
+            if (!activitiesList) return;
+            activitiesList.classList.toggle('view-list', modo === 'list');
+            viewButtons.forEach(function (button) {
+                button.classList.toggle('active', button.dataset.view === modo);
+            });
+        }
+
+        viewButtons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                aplicarModo(button.dataset.view);
+                try { localStorage.setItem('revisar-atividades-modo', button.dataset.view); } catch (e) {}
+            });
+        });
+
+        try {
+            const modoSalvo = localStorage.getItem('revisar-atividades-modo');
+            if (modoSalvo) aplicarModo(modoSalvo);
+        } catch (e) {}
+
+        /* ---------- Confirmação de "apagar todos" ---------- */
+        const deleteDialog = document.getElementById('delete-all-dialog');
+        const openDeleteAll = document.getElementById('open-delete-all');
+        const deleteConfirmInput = document.getElementById('delete-all-confirm');
+        const confirmDeleteAll = document.getElementById('confirm-delete-all');
+        const cancelDeleteAll = document.getElementById('cancel-delete-all');
+
+        if (openDeleteAll) {
+            openDeleteAll.addEventListener('click', function () {
+                if (deleteDialog && typeof deleteDialog.showModal === 'function') {
+                    deleteConfirmInput.value = '';
+                    confirmDeleteAll.disabled = true;
+                    deleteDialog.showModal();
+                    deleteConfirmInput.focus();
+                } else if (confirm('Deseja realmente apagar os cards? Essa ação não pode ser desfeita.')) {
+                    document.getElementById('excluir-todas-form').submit();
+                }
+            });
+        }
+
+        if (deleteConfirmInput) {
+            deleteConfirmInput.addEventListener('input', function () {
+                confirmDeleteAll.disabled = deleteConfirmInput.value.trim().toUpperCase() !== 'APAGAR';
+            });
+        }
+
+        if (cancelDeleteAll) cancelDeleteAll.addEventListener('click', function () { deleteDialog.close(); });
+
+        if (confirmDeleteAll) {
+            confirmDeleteAll.addEventListener('click', function () {
+                if (deleteConfirmInput.value.trim().toUpperCase() !== 'APAGAR') return;
+                document.getElementById('excluir-todas-form').submit();
             });
         }
 
         window.addEventListener('DOMContentLoaded', function () {
+            atualizarSelecao();
+
             const highlightedCards = document.querySelectorAll('.card-highlighted');
             if (highlightedCards.length > 0) {
                 highlightedCards[0].scrollIntoView({ behavior: 'auto', block: 'center' });
